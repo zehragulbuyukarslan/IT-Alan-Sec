@@ -9,6 +9,9 @@ node_modules/
 # Vite build çıktısı
 dist/
 
+# Vercel CLI yerel ayarları
+.vercel/
+
 # Editor/OS dosyaları
 .DS_Store
 Thumbs.db

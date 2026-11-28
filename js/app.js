@@ -115,25 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Firebase CDN (compat) üzerinden yüklenir — index.html'deki script tagları gerekli
-// Hata olursa uygulama yine de çalışır, sadece Firestore kaydı atlanır
-let db = null;
-try {
-  const firebaseConfig = {
-    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-    appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  };
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  db = firebase.firestore();
-} catch (err) {
-  console.warn("Firebase başlatılamadı — veriler yalnızca localStorage'a kaydedilecek.", err);
-}
-
-
 // --- KATEGORİ SABİTLERİ ---
 const KATEGORILER = {
   "SD": "Yazılım Geliştirme",
@@ -1612,16 +1593,40 @@ function saveResultWithProfile(kategoriSkorlari, enGucluKategori, extra = {}) {
     localStorage.removeItem(PROFILE_KEY);
   } catch { }
 
-  submitToFirestore(entry);
+  submitResultToServer(entry);
 }
 
-/** Firestore'a sonuç gönderir. db null ise (init hatası) sessizce atlar. */
-async function submitToFirestore(entry) {
-  if (!db) return;
+/**
+ * Sonucu /api/sonuc uç noktasına (Vercel fonksiyonu → Neon) gönderir.
+ * Takma ad gönderilmez; araştırma verisi anonim tutulur. Gönderim başarısız
+ * olursa sessizce geçer, sonuç zaten localStorage'a kaydedilmiştir.
+ */
+async function submitResultToServer(entry) {
+  const payload = {
+    testKind: entry.testKind,
+    egitim: entry.egitim,
+    bolum: entry.bolum,
+    startedAt: entry.startedAt,
+    completedAt: entry.completedAt,
+    enGucluKategori: entry.enGucluKategori,
+    skorlar: entry.skorlar,
+    skorlarYuzde: entry.skorlarYuzde,
+    domainCode: entry.domainCode,
+    expertiseId: entry.expertiseId,
+    dogruSayisi: entry.dogruSayisi,
+    soruSayisi: entry.soruSayisi,
+    yuzde: entry.yuzde,
+  };
   try {
-    await db.collection("sonuclar").add(entry);
+    const res = await fetch("/api/sonuc", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+    if (!res.ok) console.warn("Sonuç sunucuya kaydedilemedi:", res.status);
   } catch (err) {
-    console.warn("Firestore kayıt hatası:", err);
+    console.warn("Sonuç sunucuya gönderilemedi:", err);
   }
 }
 

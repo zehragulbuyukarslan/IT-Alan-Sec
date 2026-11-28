@@ -21,5 +21,8 @@
   "homepage": "https://github.com/zehragulbuyukarslan/IT-Alan-Sec#readme",
   "devDependencies": {
     "vite": "^8.0.5"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
   }
 }
