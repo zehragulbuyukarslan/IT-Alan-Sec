@@ -2,7 +2,7 @@
 -- Neon panelindeki SQL Editor'de, veritabanının sahibi olan rolle
 -- (ör. neondb_owner) bir kez çalıştır.
 
--- 1) Test sonuçları tablosu
+-- Test sonuçları tablosu
 -- Takma ad, IP vb. kimliği belirleyebilecek bilgi tutulmaz.
 create table if not exists sonuclar (
   id            bigint generated always as identity primary key,
@@ -22,17 +22,7 @@ create table if not exists sonuclar (
   yuzde         numeric(5, 1) check (yuzde between 0 and 100)
 );
 
--- 2) Vercel fonksiyonunun kullanacağı, YALNIZCA kayıt ekleyebilen rol
--- Bu rol okuyamaz, değiştiremez, silemez. Bağlantı adresi sızsa bile
--- mevcut verilere erişilemez.
--- <PAROLA> yerine kendi ürettiğin güçlü bir parola yaz. Gerçek parolayı
--- bu dosyaya kaydedip commit'leme.
-create role sonuc_yazici with login password '<PAROLA>';
-grant usage on schema public to sonuc_yazici;
-grant insert on sonuclar to sonuc_yazici;
-grant usage on sequence sonuclar_id_seq to sonuc_yazici;
-
--- Örnek analiz sorguları (sahip rolüyle çalıştır):
+-- Örnek analiz sorguları:
 -- select egitim, en_guclu, count(*) from sonuclar
 --   where test_kind = 'general' group by 1, 2 order by 1, 3 desc;
 -- select bolum, domain_code, round(avg(yuzde), 1) as ort_yuzde, count(*) from sonuclar

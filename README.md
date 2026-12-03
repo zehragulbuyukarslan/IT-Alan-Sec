@@ -1,7 +1,7 @@
 # IT-Alan-Sec
 Bu depoda henüz hangi bilgi teknolojisi alanında ilerleyeceğine karar vermemiş öğrencilerin kendilerini keşfetmesine yardımcı olacakları bir yetenek testi bulunmaktadır.
 
-Link: https://zehragulbuyukarslan.github.io/IT-Alan-Sec/
+Link: https://it-alan-sec.vercel.app/
 
 ## Geliştirme
 
@@ -22,10 +22,9 @@ Site Vercel'de yayınlanır, test sonuçları Neon'daki PostgreSQL veritabanına
 Tarayıcı ──POST /api/sonuc──▶ Vercel fonksiyonu (api/sonuc.js) ──DATABASE_URL──▶ Neon
 ```
 
-1. Neon SQL Editor'de [db/schema.sql](db/schema.sql) dosyasını çalıştır (`<PAROLA>` yerine güçlü bir parola yaz).
-   Bu, `sonuclar` tablosunu ve yalnızca kayıt ekleyebilen `sonuc_yazici` rolünü oluşturur.
+1. Neon SQL Editor'de [db/schema.sql](db/schema.sql) dosyasını çalıştır; `sonuclar` tablosunu oluşturur.
 2. Vercel'de depoyu içe aktar; Vite otomatik tanınır.
-3. Vercel → Project Settings → Environment Variables'a `DATABASE_URL` ekle
-   (`sonuc_yazici` rolüyle Neon bağlantı adresi, örnek: [.env.example](.env.example)).
+3. Vercel → Project Settings → Environment Variables'a `DATABASE_URL` ekle: Neon'daki
+   **Connect** penceresinin verdiği bağlantı adresi (örnek: [.env.example](.env.example)).
 
 Sonuçlar anonimdir: takma ad ve IP adresi veritabanına kaydedilmez.
