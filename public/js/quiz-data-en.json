@@ -137,6 +137,58 @@
           "label": "CDN and Content Distribution"
         }
       ]
+    },
+    {
+      "code": "GM-DV",
+      "label": "Game Development",
+      "specialties": [
+        {
+          "id": "gameplay",
+          "label": "Gameplay Programming"
+        },
+        {
+          "id": "engine",
+          "label": "Game Engine and Graphics Programming"
+        },
+        {
+          "id": "leveldesign",
+          "label": "Game and Level Design"
+        },
+        {
+          "id": "techart",
+          "label": "Technical Artist"
+        },
+        {
+          "id": "netcode",
+          "label": "Multiplayer and Network Programming (Netcode)"
+        }
+      ]
+    },
+    {
+      "code": "GR-DS",
+      "label": "Graphic Design",
+      "specialties": [
+        {
+          "id": "brand",
+          "label": "Brand Identity"
+        },
+        {
+          "id": "uiux",
+          "label": "UI/UX Design"
+        },
+        {
+          "id": "motion",
+          "label": "Motion Graphics and Animation"
+        },
+        {
+          "id": "illustration",
+          "label": "Illustration and Digital Art"
+        },
+        {
+          "id": "print",
+          "label": "Print, Editorial and Packaging Design"
+        }
+      ]
     }
   ],
   "SD_BANK": {
@@ -653,6 +705,120 @@
           "no logs"
         ],
         "correctLetter": "B"
+      }
+    ],
+    "GM-DV": [
+      {
+        "text": "What is the most common way to keep the physics simulation in the game loop stable and independent of frame rate?",
+        "options": [
+          "Taking one physics step per frame with a variable deltaTime",
+          "A fixed timestep: processing accumulated time in equal steps",
+          "Running physics only when the frame rate drops",
+          "Running physics on the render thread",
+          "Locking the frame rate to 30"
+        ],
+        "correctLetter": "B"
+      },
+      {
+        "text": "What is the fastest way to find out whether a game idea is fun?",
+        "options": [
+          "Finishing all art assets first and testing afterwards",
+          "Running a marketing survey",
+          "Letting people play the core mechanic in a simple prototype, observing them and iterating",
+          "Looking at competitors' sales figures",
+          "Writing the entire story first"
+        ],
+        "correctLetter": "C"
+      },
+      {
+        "text": "The profiler shows thousands of draw calls in a scene and a CPU-side bottleneck. Which technique should you look at first?",
+        "options": [
+          "Increasing texture resolution",
+          "Adding more lights",
+          "Lowering audio quality",
+          "Combining objects that share the same material and mesh with batching or GPU instancing",
+          "Raising the screen resolution"
+        ],
+        "correctLetter": "D"
+      },
+      {
+        "text": "What is the core principle for reducing cheating in a multiplayer game with an authoritative server?",
+        "options": [
+          "Never trust the client: the client only sends input, the server computes and validates the results",
+          "Obfuscating the client code is enough",
+          "Finding cheaters only through player reports",
+          "Doing all calculations on the client",
+          "Compressing the packets"
+        ],
+        "correctLetter": "A"
+      },
+      {
+        "text": "Which is good practice when teaching a new mechanic in a level?",
+        "options": [
+          "Explaining all the rules in a long text box",
+          "Introducing the mechanic in a risk-free setting first, then gradually raising the challenge and combining it with other mechanics",
+          "Showing the mechanic for the first time in the boss fight",
+          "Keeping the mechanic hidden and waiting for the player to discover it",
+          "Adding a long, unskippable tutorial video"
+        ],
+        "correctLetter": "B"
+      }
+    ],
+    "GR-DS": [
+      {
+        "text": "How should the master file of a logo be delivered so that it stays sharp at every size, from a business card to a building facade?",
+        "options": [
+          "As a 72 ppi JPEG",
+          "As a PNG only",
+          "As a vector master (SVG/AI/EPS/PDF) plus exports tailored to each use",
+          "As a GIF",
+          "As a screenshot"
+        ],
+        "correctLetter": "C"
+      },
+      {
+        "text": "Under WCAG level AA, what is the minimum contrast ratio between normal-size text and its background?",
+        "options": [
+          "2:1",
+          "3:1",
+          "3.5:1",
+          "4.5:1",
+          "7:1"
+        ],
+        "correctLetter": "D"
+      },
+      {
+        "text": "What should you do if the background colour of a brochure going to print runs to the edge of the page?",
+        "options": [
+          "Extend the background past the trim line by the bleed amount and keep important content inside the safe area",
+          "Add a white frame around the edges",
+          "Send the file in RGB",
+          "Set the resolution to 72 ppi",
+          "Leave trimming entirely to the printer"
+        ],
+        "correctLetter": "A"
+      },
+      {
+        "text": "What does the Gestalt principle of proximity achieve in design?",
+        "options": [
+          "It makes colours look harmonious",
+          "Elements placed close together are perceived as a related group",
+          "It preserves symmetry",
+          "It creates a sense of motion",
+          "It increases contrast"
+        ],
+        "correctLetter": "B"
+      },
+      {
+        "text": "What is the most fundamental principle for making an interface animation look natural?",
+        "options": [
+          "Moving at a constant (linear) speed",
+          "Making it last as long as possible",
+          "Changing speed randomly",
+          "Using 5 frames per second",
+          "Accelerating and decelerating with easing"
+        ],
+        "correctLetter": "E"
       }
     ]
   },
@@ -1336,6 +1502,840 @@
         "Reducing application code by placing all business rules in the database",
         "Setting up the entire cloud infrastructure to maximum scale before backend development"
       ]
+    },
+    {
+      "id": 31,
+      "text": "Question 31 \nFrame-rate dependent movement\n\nIn a game, the character runs noticeably faster on powerful computers than on weaker ones. The code moves the character by a fixed amount every frame. What is the right fix?",
+      "options": [
+        "Locking the game to 30 FPS on every device",
+        "Manually lowering the character's speed on powerful computers",
+        "Calculating movement based on elapsed time (deltaTime) and running physics updates on a fixed timestep",
+        "Lowering graphics quality to try to equalise the frame rate",
+        "Calculating movement only on the server"
+      ]
+    },
+    {
+      "id": 32,
+      "text": "Question 32 \nUnreadable interface text\n\nA web application uses light grey text on a white background. The design is considered stylish, but some users say they cannot read the text and the accessibility audit fails. What is the right approach?",
+      "options": [
+        "Making the text italic",
+        "Preparing a separate page for users who cannot read it",
+        "Darkening the text colour to meet the contrast ratio recommended by the accessibility standard (WCAG) between text and background; not relying on colour alone",
+        "Converting the text to capitals",
+        "Leaving the design as is and advising users to increase screen brightness"
+      ]
+    },
+    {
+      "id": 33,
+      "text": "Question 33 \nPlayers quit at the same spot\n\nIn a newly released mobile game, most players quit at level three. Some on the team say 'the game is supposed to be hard'. What is the right approach?",
+      "options": [
+        "Removing level three from the game entirely",
+        "Using game data (telemetry) and playtests to find where and why players get stuck, then reworking the level to raise difficulty gradually and teach the new mechanic in a safe setting first",
+        "Accepting that players who quit are not the target audience and changing nothing",
+        "Selling a paid shortcut to skip the level",
+        "Making every level in the game easier by the same amount"
+      ]
+    },
+    {
+      "id": 34,
+      "text": "Question 34 \nVivid on screen, dull in print\n\nA brand's orange looks vivid on screen but comes out dull and brownish in printed brochures. In addition, thin white lines remain along the brochure edges after trimming. What is the right fix?",
+      "options": [
+        "Changing the monitor settings and resending the file unchanged",
+        "Leaving the print file in RGB and asking the printer to fix the colours",
+        "Printing on thicker paper",
+        "Defining a print-ready CMYK or Pantone equivalent for the colour and getting a proof; extending the background past the trim line by the bleed amount",
+        "Printing the brochure in black and white"
+      ]
+    },
+    {
+      "id": 35,
+      "text": "Question 35 \nFeeling of lag in an online game\n\nIn an online action game, players say their character reacts a moment late after they press a key. The server alone enforces the game rules to prevent cheating, and the result of every move is shown once it comes back from the server. What is the most balanced solution?",
+      "options": [
+        "Leaving movement results entirely to the client and removing server control",
+        "Adding a more powerful CPU to the server",
+        "Recommending a better internet connection to players",
+        "Lowering the server's update rate",
+        "The client applies input immediately and predicts the result, then corrects any difference with the actual state from the server (client-side prediction and server reconciliation)"
+      ]
+    },
+    {
+      "id": 36,
+      "text": "Question 36 \nThe main action cannot be found\n\nOn a campaign page, five different buttons sit side by side in the same colour and size. User tests show visitors notice the intended 'Sign Up' button late. What is the most effective design approach?",
+      "options": [
+        "Making the primary action stand out through colour, size and position while visually de-emphasising secondary actions (visual hierarchy)",
+        "Making all the buttons bigger",
+        "Adding a blinking animation to the buttons",
+        "Adding more explanatory text to the page",
+        "Randomly changing the order of the buttons on every visit"
+      ]
+    },
+    {
+      "id": 37,
+      "text": "Question 37 \nPerformance drop during effects\n\nIn a game, the frame rate drops sharply when large explosion effects fill the screen. Investigation shows the problem comes from many semi-transparent particles overlapping on screen. What is the most suitable solution?",
+      "options": [
+        "Reducing particle count and size to cut overlapping transparent pixels, using texture animation (flipbooks) and scaling effect quality by distance",
+        "Removing explosions from the game entirely",
+        "Adding more particles to make the effect more impressive",
+        "Increasing the game's resolution",
+        "Computing the effects on a separate server"
+      ]
+    },
+    {
+      "id": 38,
+      "text": "Question 38 \nInconsistent brand appearance\n\nDifferent teams at a company use the logo in presentations, on social media and in print in different colours, stretched or with text added on top. The brand looks different everywhere. What is the most lasting solution?",
+      "options": [
+        "Letting each team design its own logo",
+        "Banning use of the logo entirely",
+        "Emailing everyone a single PNG of the logo",
+        "Redesigning the logo every year",
+        "Creating and sharing a brand guideline with logo usage rules, colour codes, typography and do/don't examples, along with ready-made templates"
+      ]
+    },
+    {
+      "id": 39,
+      "text": "Question 39 \nOne dominant weapon\n\nIn a multiplayer game, almost every player uses the same weapon; the other weapons are hardly ever chosen. Game data shows this weapon gives the best result in every situation. What is the right design approach?",
+      "options": [
+        "Removing the dominant weapon from the game entirely",
+        "Randomly buffing the other weapons",
+        "Advising players not to use this weapon",
+        "Giving each weapon clear strengths and weaknesses (trade-offs) so different choices make sense in different situations, and tracking the impact of the change with data",
+        "Taking weapon choice away from players and assigning weapons at random"
+      ]
+    },
+    {
+      "id": 40,
+      "text": "Question 40 \nHeavy and uncomfortable animations\n\nIn a mobile app, menu opening and page transitions use animations of about one second that move at a constant speed. Users say the app feels 'heavy', and some say the motion makes them uncomfortable. What is the right approach?",
+      "options": [
+        "Making the animations even longer and more eye-catching",
+        "Keeping transitions short, using easing curves and simplifying animations in line with the device's 'reduce motion' setting",
+        "Removing all animations and giving no visual feedback at all",
+        "Showing animations only on new phones",
+        "Showing a loading icon during the animations"
+      ]
+    }
+  ],
+  "GM_DV_QUESTIONS": [
+    {
+      "id": 1,
+      "text": "In a game, the character runs noticeably faster on computers running at 144 FPS than on those running at 30 FPS. The code moves the character by a fixed amount every frame. What is the right fix?",
+      "options": [
+        "Locking the game to 60 FPS on every device to hide the problem",
+        "Scaling movement by elapsed time (deltaTime) and running physics movement on a fixed timestep",
+        "Manually lowering the character's speed on high-FPS devices",
+        "Nudging the character's position by a small random correction every frame"
+      ],
+      "correctLetter": "B",
+      "measured": "Frame-rate independent movement, deltaTime, fixed timestep."
+    },
+    {
+      "id": 2,
+      "text": "Fast bullets sometimes pass through thin walls and hit the enemy behind them. Collision is checked only at the bullet's current position each frame. How do you fix this for good?",
+      "options": [
+        "Making every wall thick enough for the bullet speed",
+        "Lowering the bullet speed",
+        "Using continuous collision detection (CCD) for fast objects, or casting a ray/shape between the previous and new positions (raycast/sweep)",
+        "Checking collisions only every 10 frames for performance"
+      ],
+      "correctLetter": "C",
+      "measured": "Tunneling, continuous collision detection, raycasting."
+    },
+    {
+      "id": 3,
+      "text": "An enemy AI's patrol, chase, attack and flee behaviours have turned into long nested if-else blocks. Adding behaviours and debugging have become hard. What is the most maintainable approach?",
+      "options": [
+        "Modelling states and transition conditions explicitly with a finite state machine (FSM) or a behaviour tree",
+        "Keeping all behaviours in a single Update function with plenty of comments",
+        "Letting enemies pick behaviours at random",
+        "Copying the code for each enemy type and editing each copy separately"
+      ],
+      "correctLetter": "A",
+      "measured": "Game AI, state machines, behaviour trees."
+    },
+    {
+      "id": 4,
+      "text": "In a platformer, players complain: 'I pressed jump but nothing happened.' Logs show they pressed the button a few milliseconds after running off a ledge, or just before landing. What is the best solution?",
+      "options": [
+        "Increasing jump strength",
+        "Reducing gravity",
+        "Adding a tutorial that teaches players to press earlier",
+        "Allowing a jump for a short time after leaving the ledge (coyote time) and buffering jump presses made just before landing (input buffering)"
+      ],
+      "correctLetter": "D",
+      "measured": "Game feel, input forgiveness, coyote time."
+    },
+    {
+      "id": 5,
+      "text": "In a rapid-fire weapon, every bullet is created as a new object when fired and destroyed on impact. During heavy fights the game stutters because of the garbage collector. What do you do?",
+      "options": [
+        "Recommending a faster CPU to players",
+        "Setting up an object pool: creating bullets in advance and reusing them",
+        "Never destroying bullets and leaving them invisible in the scene",
+        "Turning off the garbage collector entirely"
+      ],
+      "correctLetter": "B",
+      "measured": "Memory management, object pooling, GC stutter."
+    },
+    {
+      "id": 6,
+      "text": "Weapon damage, enemy health and item prices are hard-coded. Designers wait for a programmer to change the code and ship a new build for every balance tweak. What is the right approach?",
+      "options": [
+        "Gathering all values into a single constants file in the code",
+        "Teaching designers to program and change the code themselves",
+        "Moving the values into data assets or tables editable in the editor (e.g. ScriptableObject, data tables) to build a data-driven setup",
+        "Making balance changes only in big releases"
+      ],
+      "correctLetter": "C",
+      "measured": "Data-driven design, designer–programmer workflow."
+    },
+    {
+      "id": 7,
+      "text": "The game targets 60 FPS (about 16.6 ms per frame). In the profiler, one frame takes 9 ms on the CPU and 24 ms on the GPU. Where do you start optimising?",
+      "options": [
+        "Optimising the gameplay logic (CPU)",
+        "Since the bottleneck is on the GPU, examining overdraw, shader cost, resolution and post-processing effects",
+        "Running the physics step more often",
+        "Compressing audio files"
+      ],
+      "correctLetter": "B",
+      "measured": "Frame budget, CPU/GPU bottleneck analysis, profiling."
+    },
+    {
+      "id": 8,
+      "text": "An open area contains thousands of identical tree models. The profiler shows a very high draw call count and the CPU becomes the bottleneck while preparing draw commands. What is the most suitable fix?",
+      "options": [
+        "Giving each tree its own material",
+        "Replacing the trees with higher-poly models",
+        "Drawing objects that share a mesh and material in one call with GPU instancing or batching, and using level of detail (LOD) for distant trees",
+        "Turning on real-time shadows for every tree"
+      ],
+      "correctLetter": "C",
+      "measured": "Reducing draw calls, GPU instancing, LOD."
+    },
+    {
+      "id": 9,
+      "text": "An open-world game's map does not fit into memory at once. The producer does not want loading screens between regions. Which architecture fits best?",
+      "options": [
+        "A level streaming system that loads regions in the background based on the player's position and unloads distant ones",
+        "Loading the whole map into memory when the game starts",
+        "Shrinking the map until it fits in memory",
+        "Freezing the game for a few seconds at region transitions"
+      ],
+      "correctLetter": "A",
+      "measured": "Memory budget, level streaming, asynchronous loading."
+    },
+    {
+      "id": 10,
+      "text": "Surfaces of distant buildings flicker and blend into each other as the camera moves (z-fighting). The camera's near clipping plane is set to 0.001. What is the right approach?",
+      "options": [
+        "Increasing texture resolution",
+        "Not keeping the near plane unnecessarily small, improving depth precision (e.g. reversed-Z) and separating overlapping surfaces",
+        "Turning off anti-aliasing",
+        "Adding more lights to the scene"
+      ],
+      "correctLetter": "B",
+      "measured": "Depth buffer precision, z-fighting, camera settings."
+    },
+    {
+      "id": 11,
+      "text": "There are 1000 enemies in the scene, and each one scans every other object in its own update to find the nearest target. Frame rate drops quickly as enemies are added. What is the most effective improvement?",
+      "options": [
+        "Giving each enemy its own thread",
+        "Running the search twice per frame for accuracy",
+        "Capping the number of enemies at 10",
+        "Speeding up nearby-object queries with spatial partitioning (grid, quadtree, etc.) and processing updates in batches, data-oriented (e.g. ECS)"
+      ],
+      "correctLetter": "D",
+      "measured": "Algorithmic complexity, spatial partitioning, ECS."
+    },
+    {
+      "id": 12,
+      "text": "A mobile game is smooth for the first few minutes, but after 10 minutes the phone heats up and the frame rate starts dropping erratically. What is the right approach?",
+      "options": [
+        "Removing the frame rate cap and running at the highest FPS the device can deliver",
+        "Accounting for thermal throttling: locking the frame rate to a suitable target, reducing sustained load and adjusting quality dynamically when needed",
+        "Offering only the highest graphics settings",
+        "Advising players to cool down their phones"
+      ],
+      "correctLetter": "B",
+      "measured": "Mobile performance, thermal throttling, dynamic quality."
+    },
+    {
+      "id": 13,
+      "text": "According to the MDA framework (Mechanics – Dynamics – Aesthetics), a designer wants players to feel a sense of discovery. Through which layer can the designer act on this goal directly?",
+      "options": [
+        "The aesthetics layer, by setting the player's emotion directly",
+        "The dynamics, by forcing player behaviour in code",
+        "The mechanics (rules, map layout, rewards); dynamics and aesthetics emerge from how these interact with the player",
+        "None; the sense of discovery depends entirely on the player"
+      ],
+      "correctLetter": "C",
+      "measured": "MDA framework, design layers."
+    },
+    {
+      "id": 14,
+      "text": "In playtests, about 60% of players quit at level three. That level introduces two new mechanics at once and the difficulty jumps sharply. What is the right design approach?",
+      "options": [
+        "Using telemetry and playtest data to find the sticking points, raising difficulty gradually and teaching the new mechanics one at a time in a safe setting first",
+        "Removing level three from the game entirely",
+        "Removing difficulty options so every player has the same experience",
+        "Giving players more lives and changing nothing else"
+      ],
+      "correctLetter": "A",
+      "measured": "Difficulty curve, tutorial design, playtesting."
+    },
+    {
+      "id": 15,
+      "text": "In a large level, players cannot find the main path and keep getting lost. The art director does not want arrows or text on screen. What is the best level design solution?",
+      "options": [
+        "Showing a constantly blinking arrow on screen",
+        "Turning the level into a single straight corridor",
+        "Giving players who get lost a time penalty",
+        "Guiding players visually with lighting, colour contrast, distinctive landmarks and sightlines"
+      ],
+      "correctLetter": "D",
+      "measured": "Visual guidance, level design, player flow."
+    },
+    {
+      "id": 16,
+      "text": "In an online game, players pile up gold very quickly; after a few weeks items lose their value and new players fall behind in the economy. What is the right approach?",
+      "options": [
+        "Removing gold income entirely",
+        "Modelling the economy as source and sink flows and balancing where gold is earned and spent based on game data",
+        "Doubling every item price each week",
+        "Giving new players a large amount of gold at the start"
+      ],
+      "correctLetter": "B",
+      "measured": "Game economy, source/sink balance."
+    },
+    {
+      "id": 17,
+      "text": "In a strategy game, almost every player builds the same unit type because it gives the best result in every situation (a dominant strategy). Other units go unused. What is the right approach?",
+      "options": [
+        "Removing the dominant unit from the game",
+        "Adding random power boosts to the other units",
+        "Giving each unit clear strengths and weaknesses (trade-offs) and counter relationships so that different choices make sense in different situations",
+        "Showing a hint advising players not to use this unit"
+      ],
+      "correctLetter": "C",
+      "measured": "Game balance, meaningful choices, dominant strategy."
+    },
+    {
+      "id": 18,
+      "text": "For a new level, the art team wants to start producing detailed models and textures right away. The level's gameplay has not been tested at all. What is the right production order?",
+      "options": [
+        "Building the level with simple geometry first (greybox / blockout) and testing the gameplay, then moving to detailed art once the flow is approved",
+        "Leaving the level design entirely to the artists' imagination",
+        "Testing the gameplay after the game is finished",
+        "Producing all the textures first and designing the level around them"
+      ],
+      "correctLetter": "A",
+      "measured": "Greyboxing, iterative production, level design process."
+    },
+    {
+      "id": 19,
+      "text": "A 2-million-polygon model made by a character artist seriously hurts performance in the game. The director does not want to lose the facial detail. What is the right approach?",
+      "options": [
+        "Using the model as is and simplifying other objects instead",
+        "Retopologising into a low-poly model, baking the high detail into a normal map and creating levels of detail (LOD)",
+        "Raising the texture resolution to 8K",
+        "Showing the character only in cutscenes"
+      ],
+      "correctLetter": "B",
+      "measured": "Retopology, normal map baking, LOD."
+    },
+    {
+      "id": 20,
+      "text": "A shader written for a water surface runs expensive loops and branches for every pixel; it is fine on desktop but halves the frame rate on mobile. What do you do as a technical artist?",
+      "options": [
+        "Copying the shader for every object and tuning each one separately",
+        "Increasing the screen resolution",
+        "Adding more texture samples so it looks more realistic",
+        "Moving per-pixel-independent work to the vertex stage or into precomputed textures (LUTs), reducing branching and using lower precision where appropriate"
+      ],
+      "correctLetter": "D",
+      "measured": "Shader optimisation, mobile GPU constraints."
+    },
+    {
+      "id": 21,
+      "text": "Artists export models with different scales, axis orientations and file naming; programmers fix them by hand in the engine on every import. What is the most lasting solution?",
+      "options": [
+        "Assigning a programmer to every artist",
+        "Defining scale, axis and naming standards and writing tools/scripts that validate and automatically fix the import process",
+        "Fixing the issues in bulk after the game ships",
+        "Banning artists from using the game engine"
+      ],
+      "correctLetter": "B",
+      "measured": "Art pipeline, tool development."
+    },
+    {
+      "id": 22,
+      "text": "On the console version, texture memory exceeds the budget and textures load late in some levels. What is the right approach?",
+      "options": [
+        "Using platform-appropriate GPU texture compression formats (BC, ASTC, etc.), mipmaps and texture atlases, and setting a resolution budget based on how prominent an object is on screen",
+        "Keeping all textures as uncompressed PNGs to preserve quality",
+        "Turning off mipmaps to save memory",
+        "Picking textures at random and shrinking them"
+      ],
+      "correctLetter": "A",
+      "measured": "Texture compression, mipmaps, memory budget."
+    },
+    {
+      "id": 23,
+      "text": "When large explosion effects fill the screen, the frame rate drops sharply. Investigation shows the problem comes from many large, semi-transparent particles overlapping on screen. What is the most suitable fix?",
+      "options": [
+        "Adding more particles to make it more impressive",
+        "Removing explosions from the game entirely",
+        "Reducing particle count and size to cut overlapping transparent pixels (overdraw), using texture animation (flipbooks) and scaling effect quality by distance",
+        "Adding real-time shadows to the particles"
+      ],
+      "correctLetter": "C",
+      "measured": "VFX optimisation, overdraw, flipbooks."
+    },
+    {
+      "id": 24,
+      "text": "When the character goes from walking to running, the feet appear to slide on the ground (foot sliding). The movement speed and the animation speed are set independently. What is the right fix?",
+      "options": [
+        "Always playing the animation at double speed",
+        "Changing the character's speed randomly, independent of the animation",
+        "Removing smooth blending and switching animations abruptly",
+        "Using a blend tree that matches movement speed to animation speed, root motion and foot IK"
+      ],
+      "correctLetter": "D",
+      "measured": "Animation systems, blend trees, root motion, IK."
+    },
+    {
+      "id": 25,
+      "text": "In an online action game, the server is authoritative: the result of every move is shown on screen once it comes back from the server. Players say their character moves about 150 ms after they press a key. What is the most balanced solution?",
+      "options": [
+        "The client applies input immediately and predicts the result (client-side prediction), then corrects any difference using sequence-numbered inputs when the server state arrives (server reconciliation)",
+        "Giving the client full authority over the game state",
+        "Reducing how often the server sends updates",
+        "Recommending a low-latency internet plan to players"
+      ],
+      "correctLetter": "A",
+      "measured": "Client-side prediction, server reconciliation."
+    },
+    {
+      "id": 26,
+      "text": "In a multiplayer game, the client sends the server a message saying 'I dealt 100 damage to the opponent' and the server accepts it as is. Cheaters soon start exploiting this. What is the right design?",
+      "options": [
+        "Encrypting the messages is enough",
+        "Making the server authoritative: the client only sends input/intent, the server computes and validates damage and outcomes",
+        "Capping the damage value and continuing to accept the messages",
+        "Detecting cheaters only through player reports"
+      ],
+      "correctLetter": "B",
+      "measured": "Authoritative server, cheat prevention."
+    },
+    {
+      "id": 27,
+      "text": "The server sends snapshots of the world 20 times per second. Other players' characters move jerkily on screen, as if teleporting. What is the most suitable solution?",
+      "options": [
+        "Placing the character at the new position instantly whenever a snapshot arrives",
+        "Reducing the snapshot rate to once per second to save bandwidth",
+        "Buffering incoming snapshots with a small delay and interpolating between two states (entity interpolation)",
+        "Hiding other players on screen"
+      ],
+      "correctLetter": "C",
+      "measured": "Entity interpolation, snapshot buffering."
+    },
+    {
+      "id": 28,
+      "text": "In an online shooter, the player sees on screen that they hit the target dead centre, but the server says 'miss'. The player's latency is about 100 ms. What is the right solution?",
+      "options": [
+        "Leaving hit detection entirely to the client",
+        "Increasing bullet speed",
+        "Making every hitbox much larger",
+        "The server accounts for the latency at the moment of the shot, rewinds targets to their past positions and validates the hit against that moment (lag compensation)"
+      ],
+      "correctLetter": "D",
+      "measured": "Lag compensation, server-side hit validation."
+    },
+    {
+      "id": 29,
+      "text": "In a 64-player game, the server sends the entire game state to every player every frame and exceeds the bandwidth limit. What is the most effective improvement?",
+      "options": [
+        "Sending only changed data (deltas), objects within the player's area of interest (interest management) and compressed/quantised values",
+        "Sending packets more often",
+        "Sending the whole state as JSON text so it is readable",
+        "Halving the number of players"
+      ],
+      "correctLetter": "A",
+      "measured": "Bandwidth optimisation, delta compression, interest management."
+    },
+    {
+      "id": 30,
+      "text": "In an online real-time strategy game, each player has hundreds of units. Constantly sending every unit's position over the network is too expensive. Which approach is commonly used in such games?",
+      "options": [
+        "Sending every unit's position to all players every frame",
+        "A deterministic lockstep model in which players share only their commands and everyone runs the same deterministic simulation, watching out for things that break determinism such as floating-point differences",
+        "Syncing unit positions between clients at random intervals",
+        "Removing the server and letting each player play their own copy independently"
+      ],
+      "correctLetter": "B",
+      "measured": "Deterministic lockstep, command-based synchronisation."
+    }
+  ],
+  "GR_DS_QUESTIONS": [
+    {
+      "id": 1,
+      "text": "A newly designed logo looks great on a large screen, but in the browser tab icon (favicon) and on business cards its fine details disappear and the logo becomes unrecognisable. What is the right approach?",
+      "options": [
+        "Saving the logo as a high-resolution JPEG and using it everywhere",
+        "Adding even more detail in small uses",
+        "Designing the logo as a vector and defining simplified variations for small sizes (e.g. the symbol alone) and a minimum usage size",
+        "Showing the logo in a different colour in every use"
+      ],
+      "correctLetter": "C",
+      "measured": "Scalable logos, responsive identity, minimum size."
+    },
+    {
+      "id": 2,
+      "text": "Different teams at a company stretch the logo, change its colour and stick slogans next to it. The brand looks different in every channel. What is the most lasting solution?",
+      "options": [
+        "Preparing and sharing a brand guideline with clear space, minimum size, colour codes (CMYK/RGB/HEX/Pantone), typography and examples of incorrect use, along with ready-made templates",
+        "Banning teams from using the logo at all",
+        "Letting each team design its own logo",
+        "Simply emailing the logo file to everyone"
+      ],
+      "correctLetter": "A",
+      "measured": "Brand guidelines, identity consistency."
+    },
+    {
+      "id": 3,
+      "text": "A brand's orange looks vivid on screen but comes out dull and brownish in printed brochures. The design file was prepared in RGB colour mode. What is the right solution?",
+      "options": [
+        "Lowering monitor brightness so the screen resembles the print",
+        "Accounting for the gamut difference between the RGB and CMYK colour spaces, defining a separate CMYK or Pantone (spot) equivalent for print and getting a proof with colour profiles",
+        "Printing on thicker paper",
+        "Leaving the file in RGB and letting the printer handle colour conversion entirely"
+      ],
+      "correctLetter": "B",
+      "measured": "Colour spaces, gamut, brand colour management."
+    },
+    {
+      "id": 4,
+      "text": "A brand uses the same ornate (decorative) typeface for both headlines and long body text. Users say long texts are hard to read. What is the right typography decision?",
+      "options": [
+        "Using a different typeface for every headline",
+        "Setting all text in capitals",
+        "Using the decorative typeface for body text too, at a larger size",
+        "Limiting the decorative typeface to headlines and choosing a readable family for body text that pairs well with it; keeping the number of families small"
+      ],
+      "correctLetter": "D",
+      "measured": "Typographic hierarchy, readability, font pairing."
+    },
+    {
+      "id": 5,
+      "text": "A forty-year-old established brand wants a completely new visual identity, but there is a risk that loyal customers will no longer recognise it. What is the right approach?",
+      "options": [
+        "Deleting every old element and starting from scratch",
+        "Changing nothing to avoid any risk",
+        "Auditing and preserving the recognised elements of the current identity (colour, form, tone of voice), carrying out an evolutionary refresh and testing it with the target audience",
+        "Designing something similar to the market leader's identity"
+      ],
+      "correctLetter": "C",
+      "measured": "Rebranding, brand equity, user testing."
+    },
+    {
+      "id": 6,
+      "text": "A client asks for a new identity design, saying only 'I want something modern and stylish'. What is the right step before starting the design?",
+      "options": [
+        "Sketching a few logos immediately and sending them to the client",
+        "Writing a design brief covering the target audience, communication goal, competitors, usage contexts and constraints, and aligning expectations with a moodboard",
+        "Asking which colours the client likes and leaving the design entirely to them",
+        "Using a currently popular template as is"
+      ],
+      "correctLetter": "B",
+      "measured": "Design brief, requirements analysis, moodboards."
+    },
+    {
+      "id": 7,
+      "text": "A web application uses light grey (#AAAAAA) text on a white background. The accessibility audit fails because of this text. What is the right fix?",
+      "options": [
+        "Darkening the text to reach a contrast ratio of at least 4.5:1 for normal text and at least 3:1 for large text (WCAG AA)",
+        "Making the text italic",
+        "Increasing the font size by one point",
+        "Raising contrast only on a separate page for people with low vision"
+      ],
+      "correctLetter": "A",
+      "measured": "Colour contrast, WCAG 1.4.3, accessibility."
+    },
+    {
+      "id": 8,
+      "text": "In a sign-up form, invalid fields are indicated only by their border turning red. Colour-blind users cannot tell which field is wrong. What is the right design?",
+      "options": [
+        "Replacing the red with a brighter shade",
+        "Listing all errors at the top of the page only after the form is submitted",
+        "Giving the information next to the relevant field with an icon and a descriptive error message alongside the colour; not relying on colour alone",
+        "Making invalid fields shake"
+      ],
+      "correctLetter": "C",
+      "measured": "Not using colour alone (WCAG 1.4.1), form design."
+    },
+    {
+      "id": 9,
+      "text": "On an app's landing screen, five different buttons sit side by side in the same colour and size. In user tests, participants notice the intended main action late. What is the most effective approach?",
+      "options": [
+        "Making all the buttons bigger",
+        "Adding a blinking animation to the buttons",
+        "Adding more buttons to offer more choices",
+        "Making the primary action stand out through colour, size and position while visually de-emphasising secondary actions (visual hierarchy)"
+      ],
+      "correctLetter": "D",
+      "measured": "Visual hierarchy, call-to-action design."
+    },
+    {
+      "id": 10,
+      "text": "The team is sure the new interface design is good and does not want to spend time on user testing. Launch is two weeks away. What is the right approach?",
+      "options": [
+        "Running task-based usability tests with a small number of real users and iterating on the design based on the observed problems",
+        "Approving the design only by an internal team vote",
+        "Changing it after launch if complaints come in",
+        "Only asking users whether they like the design"
+      ],
+      "correctLetter": "A",
+      "measured": "Usability testing, user-centred design."
+    },
+    {
+      "id": 11,
+      "text": "A growing product has accumulated 14 shades of grey and 9 button styles; every new screen looks different. What is the most sustainable solution?",
+      "options": [
+        "Giving each screen to a different designer",
+        "Setting up a design system with design tokens for colour, spacing and typography and a reusable component library",
+        "Turning every grey into black",
+        "Leaving old screens as they are and using yet another style on new ones"
+      ],
+      "correctLetter": "B",
+      "measured": "Design systems, design tokens, consistency."
+    },
+    {
+      "id": 12,
+      "text": "In a mobile app, icon buttons are very small and very close together; users often tap the wrong one. What is the right fix?",
+      "options": [
+        "Making the icons even smaller so more buttons fit",
+        "Solving mis-taps only with an 'undo' option",
+        "Bringing touch targets up to the minimum size in platform guidelines (about 44–48 pt/dp) and leaving enough space between them",
+        "Shrinking the desktop design and using it unchanged on mobile"
+      ],
+      "correctLetter": "C",
+      "measured": "Touch target size, mobile interface guidelines."
+    },
+    {
+      "id": 13,
+      "text": "A card-opening animation in an interface looks mechanical and robotic. The animation runs at a constant (linear) speed from start to finish. What is the right improvement?",
+      "options": [
+        "Extending the animation to 3 seconds",
+        "Replacing constant speed with easing curves (ease-in / ease-out — the 'slow in, slow out' principle)",
+        "Lowering the animation's frame rate",
+        "Removing the animation entirely"
+      ],
+      "correctLetter": "B",
+      "measured": "Animation principles, easing, slow in–slow out."
+    },
+    {
+      "id": 14,
+      "text": "In a mobile app, menu opening and page transitions use animations of about 1.2 seconds. Users say the app feels 'heavy'. What is the right approach?",
+      "options": [
+        "Slowing the animations down even more to draw attention",
+        "Playing the animations at a random duration each time",
+        "Showing a progress bar during the animation",
+        "Keeping interface transitions short (usually a few hundred milliseconds) and purposeful, and respecting the device's 'reduce motion' setting"
+      ],
+      "correctLetter": "D",
+      "measured": "Micro-interaction timing, purposeful motion."
+    },
+    {
+      "id": 15,
+      "text": "A promotional page has constantly scrolling background layers (parallax) and rapidly flashing light effects. Some users report dizziness. What is the right approach?",
+      "options": [
+        "Supporting the user's 'reduce motion' preference (prefers-reduced-motion) and avoiding content that flashes more than three times per second",
+        "Making the effects brighter",
+        "Adding a warning text and leaving the animations unchanged",
+        "Showing the animations only on mobile devices"
+      ],
+      "correctLetter": "A",
+      "measured": "Motion accessibility, WCAG 2.3.1, reduced motion."
+    },
+    {
+      "id": 16,
+      "text": "A 15-second motion graphics video will be produced for a brand and published in both vertical (9:16) and horizontal (16:9) social media formats. What is the right production approach?",
+      "options": [
+        "Cropping the horizontal video to vertical and accepting that text near the edges gets cut off",
+        "Producing one format and leaving adaptation to the platform",
+        "Planning the composition for multiple aspect ratios from the start, keeping text and logo inside safe areas and preparing a separate layout for each format",
+        "Making the video square and leaving black bars at the sides"
+      ],
+      "correctLetter": "C",
+      "measured": "Multi-format production, safe areas, composition."
+    },
+    {
+      "id": 17,
+      "text": "The moving text (kinetic typography) in a promo video goes by too fast, and viewers say they cannot read it. What is the right improvement?",
+      "options": [
+        "Using a thinner typeface",
+        "Adding more transition effects",
+        "Spreading the text all over the screen",
+        "Keeping text on screen long enough to be read, holding a single focal point at a time and limiting motion to what supports the meaning"
+      ],
+      "correctLetter": "D",
+      "measured": "Kinetic typography, reading time, focus management."
+    },
+    {
+      "id": 18,
+      "text": "The logo animation on a website's landing page was made as a GIF; it looks blurry and the file is very large. What is the most suitable solution?",
+      "options": [
+        "Increasing the GIF's resolution and frame count",
+        "Using vector-based animation formats (SVG/CSS animation or JSON-based ones such as Lottie) for a sharp, lightweight result",
+        "Turning the animation into an autoplaying video with sound on",
+        "Replacing the animation with a single static screenshot"
+      ],
+      "correctLetter": "B",
+      "measured": "Web animation formats, vector animation, performance."
+    },
+    {
+      "id": 19,
+      "text": "A client will use a commissioned illustration both on a business card and on a giant banner on a building facade. What is the right production decision?",
+      "options": [
+        "Drawing the illustration as a vector, or if working in raster, producing it at a resolution sufficient for the largest use",
+        "Drawing it as a 72 ppi raster and enlarging it for the banner",
+        "Taking a screenshot of the on-screen artwork and using that",
+        "Leaving it to the client to redraw the banner version"
+      ],
+      "correctLetter": "A",
+      "measured": "Vector vs. raster, resolution planning."
+    },
+    {
+      "id": 20,
+      "text": "In a crowded scene illustration, the viewer's eye does not know where to look; every element is drawn with the same detail and contrast. What is the right composition decision?",
+      "options": [
+        "Continuing to give every element equal detail",
+        "Adding more elements to the scene",
+        "Choosing a focal point and drawing the eye to it with contrast, detail density and leading lines; simplifying secondary areas",
+        "Making the image black and white"
+      ],
+      "correctLetter": "C",
+      "measured": "Composition, focal point, visual flow."
+    },
+    {
+      "id": 21,
+      "text": "In a night-scene illustration, the main character disappears into the dark background. What is the right colour and tone solution?",
+      "options": [
+        "Painting the character in more saturated colours without touching the light–dark values",
+        "Adding more detail to the background",
+        "Drawing a thick outline around the character as the only solution",
+        "Creating value (light–dark) contrast and a warm–cool colour separation between the character and the background; checking readability in greyscale"
+      ],
+      "correctLetter": "D",
+      "measured": "Value contrast, colour temperature, readability."
+    },
+    {
+      "id": 22,
+      "text": "A client asks you to include a photo they found online in a commercial illustration. The photo's source and licence are unknown. What is the right course of action?",
+      "options": [
+        "Using the photo freely because it is publicly available online",
+        "Checking the licence; if commercial use is not permitted, using a licensed/permitted source or producing an original drawing",
+        "Flipping the photo horizontally and using it",
+        "Changing the photo's colours and using it"
+      ],
+      "correctLetter": "B",
+      "measured": "Copyright, licensing, professional ethics."
+    },
+    {
+      "id": 23,
+      "text": "A brand's mascot character is drawn with different proportions and colours in every pose by different illustrators. What is the right solution?",
+      "options": [
+        "Drawing every pose from scratch without references",
+        "Drawing the character only from the front",
+        "Preparing a model sheet (turnaround) with front, side and back views, proportions and the colour palette, and making sure the silhouette is recognisable on its own",
+        "Redesigning the character for every project"
+      ],
+      "correctLetter": "C",
+      "measured": "Character design, model sheets, silhouette readability."
+    },
+    {
+      "id": 24,
+      "text": "A digital illustration file has hundreds of unnamed layers and edits were applied directly to the pixels. When the client asks for a small colour change, almost everything has to be redone. What is the right way of working for future jobs?",
+      "options": [
+        "Merging layers early to keep the file small",
+        "Refusing revision requests",
+        "Starting over in a new file for every revision",
+        "Naming and grouping layers and working with non-destructive editing techniques such as masks and adjustment layers"
+      ],
+      "correctLetter": "D",
+      "measured": "File organisation, non-destructive editing, revision management."
+    },
+    {
+      "id": 25,
+      "text": "A brochure's background colour runs to the edge of the page. After printing and trimming, thin white strips remain along the edges of some brochures. What is the right fix?",
+      "options": [
+        "Extending the background past the trim line by the bleed amount (usually 3 mm) and keeping important content a safe distance from the edge",
+        "Asking the printer to trim more carefully",
+        "Making the background white",
+        "Sending the file at exact trim size and adding a frame around the edges"
+      ],
+      "correctLetter": "A",
+      "measured": "Bleed, safe area, prepress."
+    },
+    {
+      "id": 26,
+      "text": "A low-resolution image downloaded from the web prints pixelated and blurry on an A3 poster. The designer says they enlarged the image in software to make it 300 ppi. What is the correct assessment?",
+      "options": [
+        "Upscaling to 300 ppi in software fully solves the problem",
+        "You need a source image with about 300 ppi effective resolution at print size; enlarging a low-resolution image does not add real detail",
+        "Blurring the image is the best solution because it hides the pixels",
+        "Choosing glossier paper fixes the resolution problem"
+      ],
+      "correctLetter": "B",
+      "measured": "Print resolution, effective ppi, interpolation."
+    },
+    {
+      "id": 27,
+      "text": "Small black text was printed with a four-colour mix (a rich black such as C60 M40 Y40 K100); coloured halos and blurring appear around the letters. What is the right fix?",
+      "options": [
+        "Raising the CMYK values even further to make the text darker",
+        "Leaving the text as RGB black",
+        "Using only 100% K (single-colour black) for small text and reserving rich black for large areas",
+        "Surrounding the text with a white outline"
+      ],
+      "correctLetter": "C",
+      "measured": "Rich black, registration, printing text."
+    },
+    {
+      "id": 28,
+      "text": "The printer reports that the typefaces in the submitted file changed and some images were missing. What is the right delivery method to prevent this in the future?",
+      "options": [
+        "Sending the design application's source file without the typefaces and images",
+        "Taking screenshots and converting them to PDF",
+        "Sending the file only as a JPEG",
+        "Running a preflight check and delivering a print PDF (e.g. PDF/X) with fonts embedded and images included"
+      ],
+      "correctLetter": "D",
+      "measured": "Print-ready files, PDF/X, preflight."
+    },
+    {
+      "id": 29,
+      "text": "A product box design looks great as a flat drawing, but when the box is folded, text falls on the fold lines and some images are upside down. What is the right process?",
+      "options": [
+        "Designing on the printer's cutting and folding template (die-line), checking the folding directions and verifying with a printed mock-up",
+        "Making the text smaller",
+        "Designing the box like a flat business card",
+        "Leaving the fold lines visible in the design"
+      ],
+      "correctLetter": "A",
+      "measured": "Packaging design, die-lines, mock-up verification."
+    },
+    {
+      "id": 30,
+      "text": "In a 120-page magazine, margins, column widths and heading styles are inconsistent from page to page. Every correction is made by hand on individual pages. What is the right approach?",
+      "options": [
+        "Continuing to edit each page by hand",
+        "Setting up a grid system, master/parent pages and paragraph/character styles to control the layout from one place",
+        "Putting the same image on every page",
+        "Reducing the number of pages"
+      ],
+      "correctLetter": "B",
+      "measured": "Editorial design, grid systems, style management."
     }
   ]
 }

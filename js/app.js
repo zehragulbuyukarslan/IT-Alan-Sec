@@ -122,38 +122,51 @@ const KATEGORILER = {
   "CS-NET": "Siber Güvenlik ve Ağ",
   "IS-MT": "Bilişim Sistemleri ve BT Yönetimi",
   "CL-DN": "Bulut, Altyapı ve DevOps",
+  "GM-DV": "Oyun Geliştirme",
+  "GR-DS": "Grafik Tasarım",
 };
 const AGIRLIKLANDIRMA_MATRISI = {
-  "Q1": { "SD": 0.35, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.20, "CL-DN": 0.35 },
-  "Q2": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.15, "IS-MT": 0.20, "CL-DN": 0.00 },
-  "Q3": { "SD": 0.20, "DS-AI": 0.00, "CS-NET": 0.55, "IS-MT": 0.10, "CL-DN": 0.15 },
-  "Q4": { "SD": 0.20, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.60, "CL-DN": 0.10 },
-  "Q5": { "SD": 0.30, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.50 },
-  "Q6": { "SD": 0.55, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.20 },
-  "Q7": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.00, "IS-MT": 0.25, "CL-DN": 0.10 },
-  "Q8": { "SD": 0.25, "DS-AI": 0.00, "CS-NET": 0.50, "IS-MT": 0.10, "CL-DN": 0.15 },
-  "Q9": { "SD": 0.15, "DS-AI": 0.20, "CS-NET": 0.00, "IS-MT": 0.55, "CL-DN": 0.10 },
-  "Q10": { "SD": 0.35, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.40 },
-  "Q11": { "SD": 0.55, "DS-AI": 0.15, "CS-NET": 0.00, "IS-MT": 0.15, "CL-DN": 0.15 },
-  "Q12": { "SD": 0.15, "DS-AI": 0.65, "CS-NET": 0.00, "IS-MT": 0.20, "CL-DN": 0.00 },
-  "Q13": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.60, "IS-MT": 0.20, "CL-DN": 0.20 },
-  "Q14": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.25, "IS-MT": 0.20, "CL-DN": 0.45 },
-  "Q15": { "SD": 0.45, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.45, "CL-DN": 0.10 },
-  "Q16": { "SD": 0.20, "DS-AI": 0.00, "CS-NET": 0.65, "IS-MT": 0.15, "CL-DN": 0.00 },
-  "Q17": { "SD": 0.10, "DS-AI": 0.45, "CS-NET": 0.00, "IS-MT": 0.35, "CL-DN": 0.10 },
-  "Q18": { "SD": 0.40, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.40 },
-  "Q19": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.55, "IS-MT": 0.25, "CL-DN": 0.20 },
-  "Q20": { "SD": 0.25, "DS-AI": 0.20, "CS-NET": 0.00, "IS-MT": 0.10, "CL-DN": 0.45 },
-  "Q21": { "SD": 0.50, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.20 },
-  "Q22": { "SD": 0.15, "DS-AI": 0.00, "CS-NET": 0.15, "IS-MT": 0.60, "CL-DN": 0.10 },
-  "Q23": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.00, "IS-MT": 0.25, "CL-DN": 0.10 },
-  "Q24": { "SD": 0.35, "DS-AI": 0.00, "CS-NET": 0.45, "IS-MT": 0.10, "CL-DN": 0.10 },
-  "Q25": { "SD": 0.25, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.50 },
-  "Q26": { "SD": 0.30, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.50 },
-  "Q27": { "SD": 0.45, "DS-AI": 0.15, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.10 },
-  "Q28": { "SD": 0.00, "DS-AI": 0.25, "CS-NET": 0.50, "IS-MT": 0.25, "CL-DN": 0.00 },
-  "Q29": { "SD": 0.00, "DS-AI": 0.40, "CS-NET": 0.30, "IS-MT": 0.20, "CL-DN": 0.10 },
-  "Q30": { "SD": 0.45, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.25 },
+  "Q1": { "SD": 0.35, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.20, "CL-DN": 0.35, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q2": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.15, "IS-MT": 0.20, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q3": { "SD": 0.20, "DS-AI": 0.00, "CS-NET": 0.55, "IS-MT": 0.10, "CL-DN": 0.15, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q4": { "SD": 0.20, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.60, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q5": { "SD": 0.30, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.50, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q6": { "SD": 0.55, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.20, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q7": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.00, "IS-MT": 0.25, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q8": { "SD": 0.25, "DS-AI": 0.00, "CS-NET": 0.50, "IS-MT": 0.10, "CL-DN": 0.15, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q9": { "SD": 0.15, "DS-AI": 0.20, "CS-NET": 0.00, "IS-MT": 0.55, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q10": { "SD": 0.35, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.40, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q11": { "SD": 0.55, "DS-AI": 0.15, "CS-NET": 0.00, "IS-MT": 0.15, "CL-DN": 0.15, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q12": { "SD": 0.15, "DS-AI": 0.65, "CS-NET": 0.00, "IS-MT": 0.20, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q13": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.60, "IS-MT": 0.20, "CL-DN": 0.20, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q14": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.25, "IS-MT": 0.20, "CL-DN": 0.45, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q15": { "SD": 0.45, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.45, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q16": { "SD": 0.20, "DS-AI": 0.00, "CS-NET": 0.65, "IS-MT": 0.15, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q17": { "SD": 0.10, "DS-AI": 0.45, "CS-NET": 0.00, "IS-MT": 0.35, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q18": { "SD": 0.40, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.40, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q19": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.55, "IS-MT": 0.25, "CL-DN": 0.20, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q20": { "SD": 0.25, "DS-AI": 0.20, "CS-NET": 0.00, "IS-MT": 0.10, "CL-DN": 0.45, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q21": { "SD": 0.50, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.20, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q22": { "SD": 0.15, "DS-AI": 0.00, "CS-NET": 0.15, "IS-MT": 0.60, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q23": { "SD": 0.10, "DS-AI": 0.55, "CS-NET": 0.00, "IS-MT": 0.25, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q24": { "SD": 0.35, "DS-AI": 0.00, "CS-NET": 0.45, "IS-MT": 0.10, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q25": { "SD": 0.25, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.15, "CL-DN": 0.50, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q26": { "SD": 0.30, "DS-AI": 0.00, "CS-NET": 0.10, "IS-MT": 0.10, "CL-DN": 0.50, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q27": { "SD": 0.45, "DS-AI": 0.15, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q28": { "SD": 0.00, "DS-AI": 0.25, "CS-NET": 0.50, "IS-MT": 0.25, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q29": { "SD": 0.00, "DS-AI": 0.40, "CS-NET": 0.30, "IS-MT": 0.20, "CL-DN": 0.10, "GM-DV": 0.00, "GR-DS": 0.00 },
+  "Q30": { "SD": 0.45, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.30, "CL-DN": 0.25, "GM-DV": 0.00, "GR-DS": 0.00 },
+  // Q31–Q40: Oyun Geliştirme (tek numaralar) ve Grafik Tasarım (çift numaralar)
+  "Q31": { "SD": 0.15, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.00, "CL-DN": 0.00, "GM-DV": 0.85, "GR-DS": 0.00 },
+  "Q32": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.10, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.80 },
+  "Q33": { "SD": 0.00, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.00, "CL-DN": 0.00, "GM-DV": 0.80, "GR-DS": 0.10 },
+  "Q34": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.10, "CL-DN": 0.00, "GM-DV": 0.05, "GR-DS": 0.85 },
+  "Q35": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.00, "CL-DN": 0.10, "GM-DV": 0.80, "GR-DS": 0.00 },
+  "Q36": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.10, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.80 },
+  "Q37": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.00, "CL-DN": 0.00, "GM-DV": 0.75, "GR-DS": 0.15 },
+  "Q38": { "SD": 0.00, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.15, "CL-DN": 0.00, "GM-DV": 0.00, "GR-DS": 0.85 },
+  "Q39": { "SD": 0.00, "DS-AI": 0.10, "CS-NET": 0.00, "IS-MT": 0.05, "CL-DN": 0.00, "GM-DV": 0.85, "GR-DS": 0.00 },
+  "Q40": { "SD": 0.10, "DS-AI": 0.00, "CS-NET": 0.00, "IS-MT": 0.00, "CL-DN": 0.00, "GM-DV": 0.10, "GR-DS": 0.80 },
 };
 
 const DOGRU_CEVAPLAR = {
@@ -162,6 +175,8 @@ const DOGRU_CEVAPLAR = {
   "Q13": "B", "Q14": "C", "Q15": "C", "Q16": "C", "Q17": "C", "Q18": "C",
   "Q19": "C", "Q20": "C", "Q21": "A", "Q22": "B", "Q23": "C", "Q24": "C",
   "Q25": "C", "Q26": "C", "Q27": "C", "Q28": "C", "Q29": "C", "Q30": "C",
+  "Q31": "C", "Q32": "C", "Q33": "B", "Q34": "D", "Q35": "E", "Q36": "A",
+  "Q37": "A", "Q38": "E", "Q39": "D", "Q40": "B",
 };
 
 // A, B, C, D harflerini tutan dizi
@@ -891,6 +906,117 @@ const questions = [
 
   },
 
+  {
+    id: 31,
+    text: "Soru 31 \nKare hızına bağlı hareket\n\nBir oyunda karakter, güçlü bilgisayarlarda zayıf olanlara göre belirgin şekilde daha hızlı koşuyor. Kodda karakter her karede sabit bir miktar ilerletiliyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Oyunu tüm cihazlarda 30 FPS'e kilitlemek",
+      "Güçlü bilgisayarlarda karakter hızını elle düşürmek",
+      "Hareketi geçen süreye (deltaTime) göre hesaplamak, fizik güncellemelerini sabit zaman adımında çalıştırmak",
+      "Grafik kalitesini düşürüp kare hızını eşitlemeye çalışmak",
+      "Hareketi yalnızca sunucu tarafında hesaplamak",
+    ],
+  },
+  {
+    id: 32,
+    text: "Soru 32 \nOkunmayan arayüz metni\n\nBir web uygulamasında açık gri metinler beyaz zemin üzerinde kullanılmış. Tasarım şık bulunuyor, ancak bazı kullanıcılar metinleri okuyamadığını söylüyor ve erişilebilirlik denetimi başarısız oluyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Metni italik yapmak",
+      "Okuyamayan kullanıcılar için ayrı bir sayfa hazırlamak",
+      "Yazı rengini koyulaştırıp metin ile zemin arasında erişilebilirlik standardının (WCAG) önerdiği kontrast oranını sağlamak; bilgiyi yalnızca renge bağlamamak",
+      "Metinleri büyük harfe çevirmek",
+      "Tasarımı olduğu gibi bırakıp ekran parlaklığını artırmayı önermek",
+    ],
+  },
+  {
+    id: 33,
+    text: "Soru 33 \nOyuncular aynı yerde bırakıyor\n\nYeni çıkan bir mobil oyunda oyuncuların büyük kısmı üçüncü bölümde oyunu bırakıyor. Ekip içinde 'oyun zaten zor olmalı' diyenler de var. En doğru yaklaşım hangisidir?",
+    options: [
+      "Üçüncü bölümü oyundan tamamen çıkarmak",
+      "Oyun verisi (telemetri) ve oyun testleriyle oyuncuların nerede, neden takıldığını bulup zorluğu kademeli artıracak ve yeni mekaniği önce güvenli bir ortamda öğretecek şekilde bölümü yeniden düzenlemek",
+      "Bırakan oyuncuların hedef kitle olmadığını kabul edip hiçbir şeyi değiştirmemek",
+      "Bölümü geçmek için ücretli bir kısayol satmak",
+      "Oyundaki tüm bölümleri aynı oranda kolaylaştırmak",
+    ],
+  },
+  {
+    id: 34,
+    text: "Soru 34 \nEkranda canlı, baskıda soluk\n\nBir markanın turuncu rengi ekranda canlı görünürken basılı broşürlerde soluk ve kahverengimsi çıkıyor. Ayrıca kesimden sonra broşür kenarlarında ince beyaz çizgiler kalıyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Monitör ayarlarını değiştirip dosyayı aynen tekrar göndermek",
+      "Baskı dosyasını RGB bırakıp renkleri matbaanın düzeltmesini istemek",
+      "Daha kalın kağıda basmak",
+      "Renk için baskıya uygun CMYK veya Pantone karşılığı tanımlayıp prova almak; arka planı kesim çizgisinin dışına taşma payı (bleed) kadar uzatmak",
+      "Broşürü siyah-beyaz basmak",
+    ],
+  },
+  {
+    id: 35,
+    text: "Soru 35 \nÇevrim içi oyunda gecikme hissi\n\nÇevrim içi bir aksiyon oyununda oyuncular, tuşa bastıktan sonra karakterlerinin bir an geç tepki verdiğini söylüyor. Sunucu hileye karşı oyunun kurallarını tek başına yönetiyor ve her hareketin sonucu sunucudan dönünce gösteriliyor. En dengeli çözüm hangisidir?",
+    options: [
+      "Hareketin sonucunu tamamen istemciye bırakıp sunucu kontrolünü kaldırmak",
+      "Sunucuya daha güçlü bir işlemci eklemek",
+      "Oyunculara daha iyi bir internet bağlantısı önermek",
+      "Sunucunun güncelleme sıklığını düşürmek",
+      "İstemcinin girdiyi hemen uygulayıp sonucu tahmin etmesi, sunucudan gelen asıl durumla farkı düzeltmesi (client-side prediction ve server reconciliation)",
+    ],
+  },
+  {
+    id: 36,
+    text: "Soru 36 \nAna eylem bulunamıyor\n\nBir kampanya sayfasında beş farklı buton aynı renk ve boyutta yan yana duruyor. Kullanıcı testlerinde ziyaretçilerin asıl istenen 'Kayıt Ol' butonunu geç fark ettiği görülüyor. En etkili tasarım yaklaşımı hangisidir?",
+    options: [
+      "Birincil eylemi renk, boyut ve konumla öne çıkarıp ikincil eylemleri görsel olarak geri planda tutmak (görsel hiyerarşi)",
+      "Tüm butonları büyütmek",
+      "Butonlara yanıp sönen animasyon eklemek",
+      "Sayfaya daha fazla açıklama metni eklemek",
+      "Butonların sırasını her ziyarette rastgele değiştirmek",
+    ],
+  },
+  {
+    id: 37,
+    text: "Soru 37 \nEfektlerde performans düşüşü\n\nBir oyunda büyük patlama efektleri ekranı kapladığında kare hızı ciddi biçimde düşüyor. İnceleme, sorunun ekranda üst üste binen çok sayıda yarı saydam parçacıktan kaynaklandığını gösteriyor. En uygun çözüm hangisidir?",
+    options: [
+      "Üst üste binen saydam pikselleri azaltmak için parçacık sayısını ve boyutunu düşürmek, doku animasyonu (flipbook) kullanmak ve efekt kalitesini mesafeye göre ayarlamak",
+      "Patlamaları oyundan tamamen kaldırmak",
+      "Parçacık sayısını artırıp efekti daha etkileyici yapmak",
+      "Oyunun çözünürlüğünü artırmak",
+      "Efektleri ayrı bir sunucuda hesaplamak",
+    ],
+  },
+  {
+    id: 38,
+    text: "Soru 38 \nTutarsız marka görünümü\n\nBir şirketin farklı ekipleri sunumlarda, sosyal medyada ve basılı işlerde logoyu farklı renklerde, esnetilmiş ya da üzerine yazı eklenmiş biçimde kullanıyor. Marka her yerde farklı görünüyor. En kalıcı çözüm hangisidir?",
+    options: [
+      "Her ekibin kendi logosunu tasarlamasına izin vermek",
+      "Logoyu kullanmayı tamamen yasaklamak",
+      "Logonun yalnızca bir PNG dosyasını herkese e-postayla göndermek",
+      "Logoyu her yıl yeniden tasarlamak",
+      "Logo kullanım kuralları, renk kodları, tipografi ve doğru/yanlış örnekleri içeren bir marka kılavuzu ile hazır şablonlar oluşturup paylaşmak",
+    ],
+  },
+  {
+    id: 39,
+    text: "Soru 39 \nTek bir silahın baskınlığı\n\nÇok oyunculu bir oyunda oyuncuların neredeyse tamamı aynı silahı kullanıyor; diğer silahlar neredeyse hiç seçilmiyor. Oyun verileri bu silahın her durumda en iyi sonucu verdiğini gösteriyor. En doğru tasarım yaklaşımı hangisidir?",
+    options: [
+      "Baskın silahı oyundan tamamen kaldırmak",
+      "Diğer silahları rastgele güçlendirmek",
+      "Oyunculara bu silahı kullanmamalarını tavsiye etmek",
+      "Her silaha belirgin artı ve eksiler (trade-off) verip farklı durumlarda farklı seçimlerin anlamlı olacağı bir denge kurmak ve değişikliğin etkisini veriyle izlemek",
+      "Silah seçimini oyunculardan alıp rastgele atamak",
+    ],
+  },
+  {
+    id: 40,
+    text: "Soru 40 \nAğır ve rahatsız edici animasyonlar\n\nBir mobil uygulamada menü açılışı ve sayfa geçişleri yaklaşık bir saniye süren, sabit hızda ilerleyen animasyonlar içeriyor. Kullanıcılar uygulamanın 'ağır' hissettirdiğini, bazıları da hareketlerden rahatsız olduğunu söylüyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Animasyonları daha da uzatıp dikkat çekici yapmak",
+      "Geçişleri kısa tutup yumuşatma eğrileri (easing) kullanmak ve cihazdaki 'hareketi azalt' tercihine uyarak animasyonları sadeleştirmek",
+      "Tüm animasyonları kaldırıp hiçbir görsel geri bildirim vermemek",
+      "Animasyonları yalnızca yeni telefonlarda göstermek",
+      "Animasyonlar sırasında yükleme simgesi göstermek",
+    ],
+  },
+
 ];
 
 const introSection = document.getElementById("intro-section");
@@ -930,6 +1056,8 @@ let activeExpertiseMeta = null;
 let pendingQuizStart = null;
 
 function getDurationMsForKind(kind) {
+  // Genel test: soru başına 2 dakika (40 soru → 80 dakika); alan ve uzmanlık testleri 60 dakika.
+  if (kind === "general") return questions.length * 2 * 60 * 1000;
   return 60 * 60 * 1000;
 }
 
@@ -1070,35 +1198,23 @@ function renderQuestion() {
   let qOptions = q.options;
 
   if (currentLang === 'en' && quizDataEn) {
-    // Lookup general questions
-    const enAppQ = quizDataEn.appQuestions?.find(x => x.id === q.id && quizKind === 'general');
-    const enSdQ = quizDataEn.SD_QUESTIONS?.find(x => x.id === q.id && (quizKind === 'domain' || quizKind === 'expertise'));
-
-    if (enAppQ) {
-      qText = enAppQ.text;
-      qOptions = enAppQ.options;
-    } else if (enSdQ) {
-      qText = enSdQ.text;
-      qOptions = enSdQ.options;
-    } else {
-      // Check SD_BANK and SHARED based on index if we can, or just fallback.
-      // Since expertise questions are recreated in getExpertiseQuestionSet, their `text` is the TR text.
-      // We can find the English equivalent by matching the index!
-      // But `q` has `id` which is `i + 1`. So we can use activeExpertiseMeta to find the bank!
-      if (activeExpertiseMeta) {
-        const domCode = activeExpertiseMeta.domainCode;
-        const expId = activeExpertiseMeta.expertiseId;
-        let enBlock = null;
-        if (domCode === 'SD' && quizDataEn.SD_BANK && quizDataEn.SD_BANK[expId]) {
-          enBlock = quizDataEn.SD_BANK[expId][q.id - 1];
-        } else if (quizDataEn.SHARED && quizDataEn.SHARED[domCode]) {
-          enBlock = quizDataEn.SHARED[domCode][q.id - 1];
-        }
-        if (enBlock) {
-          qText = enBlock.text;
-          qOptions = enBlock.options;
-        }
-      }
+    // İngilizce karşılığı testin türüne göre doğru kümeden al; çevirisi olmayan soru Türkçe kalır.
+    let enQ = null;
+    if (quizKind === 'general') {
+      enQ = quizDataEn.appQuestions?.find(x => x.id === q.id);
+    } else if (quizKind === 'domain' && activeDomainCode) {
+      // Alan testleri: "SD" → SD_QUESTIONS, "GM-DV" → GM_DV_QUESTIONS ...
+      const setKey = `${activeDomainCode.replace(/-/g, '_')}_QUESTIONS`;
+      enQ = quizDataEn[setKey]?.find(x => x.id === q.id);
+    } else if (quizKind === 'expertise' && activeExpertiseMeta) {
+      // Uzmanlık soruları getExpertiseQuestionSet'te sırayla (id = sıra + 1) üretilir.
+      const { domainCode, expertiseId } = activeExpertiseMeta;
+      const bank = domainCode === 'SD' ? quizDataEn.SD_BANK?.[expertiseId] : quizDataEn.SHARED?.[domainCode];
+      enQ = bank?.[q.id - 1];
+    }
+    if (enQ && enQ.options?.length === q.options.length) {
+      qText = enQ.text;
+      qOptions = enQ.options;
     }
   }
 
@@ -1684,7 +1800,7 @@ function skorlariHesapla(kullaniciCevaplari, matris, dogruCevaplar, questionList
   }
 
   // Default fallback in case matrix is empty but we still want the 5 main domains (for general test)
-  const defaults = ["SD", "DS-AI", "CS-NET", "IS-MT", "CL-DN"];
+  const defaults = Object.keys(KATEGORILER);
   defaults.forEach(d => { if (skorlar[d] === undefined) skorlar[d] = 0.0; });
 
   for (let i = 0; i < list.length; i++) {
@@ -1714,7 +1830,7 @@ function initTestHub() {
   const generalBtn = document.createElement("button");
   generalBtn.type = "button";
   generalBtn.className = "btn btn-primary hub-btn-general";
-  generalBtn.innerHTML = `<span>${t('Genel IT testi')} — 30 ${t('Soru')}, 5 ${t('Alan')}</span>
+  generalBtn.innerHTML = `<span>${t('Genel IT testi')} — ${questions.length} ${t('Soru')}, ${Object.keys(KATEGORILER).length} ${t('Alan')}</span>
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
       <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;

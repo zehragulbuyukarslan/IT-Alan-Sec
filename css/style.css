@@ -1199,6 +1199,8 @@ body {
 .category-card[data-code="CS-NET"]::before { background: linear-gradient(90deg, #f87171, #e879f9); }
 .category-card[data-code="IS-MT"]::before  { background: linear-gradient(90deg, #a78bfa, #818cf8); }
 .category-card[data-code="CL-DN"]::before  { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.category-card[data-code="GM-DV"]::before  { background: linear-gradient(90deg, #a3e635, #22d3ee); }
+.category-card[data-code="GR-DS"]::before  { background: linear-gradient(90deg, #f472b6, #fb923c); }
 
 .cat-header {
   display: flex;
@@ -1221,6 +1223,8 @@ body {
 .cat-icon--cs-net { background: rgba(248,113,113,0.1); color: #f87171; }
 .cat-icon--is-mt  { background: rgba(167,139,250,0.1); color: #a78bfa; }
 .cat-icon--cl-dn  { background: rgba(245,158,11,0.1);  color: #f59e0b; }
+.cat-icon--gm-dv  { background: rgba(163,230,53,0.1);  color: #a3e635; }
+.cat-icon--gr-ds  { background: rgba(244,114,182,0.1); color: #f472b6; }
 
 .cat-code {
   font-family: var(--font-display);

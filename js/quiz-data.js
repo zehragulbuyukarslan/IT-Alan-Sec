@@ -1,5 +1,5 @@
 /**
- * 5 temel alan + uzmanlık ağacı ve uzmanlık soru setleri.
+ * 7 temel alan + uzmanlık ağacı ve uzmanlık soru setleri.
  * Yazılım geliştirme (SD) için her alt alan ayrı soru bankası;
  * diğer temel alanlarda şimdilik alan bazında ortak kısa set (seçilen uzmanlık başlığı sonuçta gösterilir).
  */
@@ -60,6 +60,28 @@ export const UZMANLIK_YAPISI = [
       { id: "blockchain", label: "Blockchain / Web3" },
       { id: "edge", label: "Edge Bilişim" },
       { id: "cdn", label: "CDN ve İçerik Dağıtımı" },
+    ],
+  },
+  {
+    code: "GM-DV",
+    label: "Oyun Geliştirme",
+    specialties: [
+      { id: "gameplay", label: "Oynanış Programlama (Gameplay Programming)" },
+      { id: "engine", label: "Oyun Motoru ve Grafik Programlama (Engine / Graphics)" },
+      { id: "leveldesign", label: "Oyun ve Seviye Tasarımı (Game / Level Design)" },
+      { id: "techart", label: "Teknik Sanatçı (Technical Artist)" },
+      { id: "netcode", label: "Çok Oyunculu ve Ağ Programlama (Multiplayer / Netcode)" },
+    ],
+  },
+  {
+    code: "GR-DS",
+    label: "Grafik Tasarım",
+    specialties: [
+      { id: "brand", label: "Marka ve Kurumsal Kimlik (Brand Identity)" },
+      { id: "uiux", label: "Arayüz ve Kullanıcı Deneyimi Tasarımı (UI/UX)" },
+      { id: "motion", label: "Hareketli Grafik ve Animasyon (Motion Graphics)" },
+      { id: "illustration", label: "İllüstrasyon ve Dijital Sanat (Illustration)" },
+      { id: "print", label: "Baskı, Yayın ve Ambalaj Tasarımı (Print & Packaging)" },
     ],
   },
 ];
@@ -489,6 +511,60 @@ const SHARED = {
       "Edge dağıtımında tutarlı yapılandırma ve güncelleme için?",
       ["USB ile elle", "OAS/IaC, imzalı artefact ve geri alma", "Rastgele portlar", "Tek sunucu", "Log yok"],
       "B",
+    ),
+  ],
+  "GM-DV": [
+    qBlock(
+      "Oyun döngüsünde fizik simülasyonunu kare hızından bağımsız ve kararlı tutmanın en yaygın yolu hangisidir?",
+      ["Her karede değişken deltaTime ile tek fizik adımı atmak", "Sabit zaman adımı (fixed timestep): biriken süreyi eşit adımlarla işlemek", "Fizik adımını yalnızca kare hızı düştüğünde çalıştırmak", "Fiziği çizim (render) iş parçacığında çalıştırmak", "Kare hızını 30'a kilitlemek"],
+      "B",
+    ),
+    qBlock(
+      "Bir oyun fikrinin eğlenceli olup olmadığını en hızlı nasıl anlarsınız?",
+      ["Tüm sanat varlıklarını bitirip sonra test etmek", "Pazarlama anketi yapmak", "Çekirdek mekaniği basit bir prototiple oynatıp oyuncuları gözlemlemek ve yinelemek", "Rakip oyunların satış rakamlarına bakmak", "Önce hikâyenin tamamını yazmak"],
+      "C",
+    ),
+    qBlock(
+      "Profiler bir sahnede binlerce çizim çağrısı (draw call) ve işlemci tarafında darboğaz gösteriyor. İlk bakılacak teknik hangisidir?",
+      ["Doku çözünürlüğünü artırmak", "Işık sayısını artırmak", "Ses kalitesini düşürmek", "Aynı materyal ve modeli paylaşan nesneleri batching veya GPU instancing ile birleştirmek", "Ekran çözünürlüğünü yükseltmek"],
+      "D",
+    ),
+    qBlock(
+      "Otoriter sunuculu çok oyunculu bir oyunda hileyi azaltmanın temel ilkesi nedir?",
+      ["İstemciye güvenmemek: istemci yalnızca girdi gönderir, sonuçları sunucu hesaplar ve doğrular", "İstemci kodunu karmaşıklaştırmak (obfuscation) yeterlidir", "Hile yapanları yalnızca oyuncu şikâyetleriyle bulmak", "Tüm hesaplamaları istemcide yapmak", "Paketleri sıkıştırmak"],
+      "A",
+    ),
+    qBlock(
+      "Bir bölümde yeni bir mekaniği öğretirken iyi uygulama hangisidir?",
+      ["Uzun bir metin kutusuyla tüm kuralları açıklamak", "Mekaniği önce risksiz bir ortamda tanıtıp sonra kademeli zorlaştırmak ve diğer mekaniklerle birleştirmek", "Mekaniği ilk kez bölüm sonu canavarında göstermek", "Mekaniği gizli tutup oyuncunun kendi bulmasını beklemek", "Atlanamayan uzun bir eğitim videosu koymak"],
+      "B",
+    ),
+  ],
+  "GR-DS": [
+    qBlock(
+      "Bir logonun kartvizitten bina cephesine kadar her boyutta keskin kalması için ana dosya nasıl teslim edilmelidir?",
+      ["72 ppi JPEG olarak", "Yalnızca PNG olarak", "Vektör ana dosya (SVG/AI/EPS/PDF) ve kullanım yerine göre dışa aktarılmış türevler olarak", "GIF olarak", "Ekran görüntüsü olarak"],
+      "C",
+    ),
+    qBlock(
+      "WCAG AA düzeyine göre normal boyutlu metin ile zemini arasındaki minimum kontrast oranı nedir?",
+      ["2:1", "3:1", "3.5:1", "4.5:1", "7:1"],
+      "D",
+    ),
+    qBlock(
+      "Baskıya gidecek bir broşürde arka plan rengi sayfa kenarına kadar uzanıyorsa ne yapılmalıdır?",
+      ["Arka planı kesim çizgisinin dışına taşma payı (bleed) kadar uzatmak, önemli içeriği güvenli alanda tutmak", "Kenarlara beyaz çerçeve eklemek", "Dosyayı RGB olarak göndermek", "Çözünürlüğü 72 ppi yapmak", "Kesimi tamamen matbaaya bırakmak"],
+      "A",
+    ),
+    qBlock(
+      "Gestalt ilkelerinden 'yakınlık' (proximity) tasarımda ne sağlar?",
+      ["Renklerin uyumlu görünmesini", "Birbirine yakın öğelerin ilişkili bir grup olarak algılanmasını", "Simetrinin korunmasını", "Hareket hissi oluşmasını", "Kontrastın artmasını"],
+      "B",
+    ),
+    qBlock(
+      "Bir arayüz animasyonunun doğal görünmesi için en temel ilke hangisidir?",
+      ["Doğrusal (linear) hızla hareket", "Mümkün olduğunca uzun süre", "Rastgele hız değişimi", "Saniyede 5 kare", "Yumuşatma (easing) ile hızlanma ve yavaşlama"],
+      "E",
     ),
   ],
 };
@@ -2512,6 +2588,810 @@ export const CL_DN_MATRIX = {
 };
 
 
+// --- OYUN GELİŞTİRME (GM-DV) — 30 SORU ---
+// Kapsam: O*NET 15-1255.01 (Video Game Designers), IGDA Curriculum Framework çekirdek konuları,
+// Unity Certified Programmer sınav hedefleri, MDA çerçevesi (Hunicke, LeBlanc, Zubek 2004),
+// "Fix Your Timestep" (G. Fiedler) ve "Fast-Paced Multiplayer" (G. Gambetta) yazı dizileri.
+// Sırasıyla 6'şar soru: gameplay, engine, leveldesign, techart, netcode.
+
+export const GM_DV_QUESTIONS = [
+  {
+    id: 1,
+    text: "Bir oyunda karakter, 144 FPS çalışan bilgisayarlarda 30 FPS çalışanlara göre belirgin şekilde daha hızlı koşuyor. Kodda karakter her karede sabit bir miktar ilerletiliyor. En doğru çözüm hangisidir?",
+    options: [
+      "Oyunu tüm cihazlarda 60 FPS'e kilitleyip sorunu gizlemek",
+      "Hareketi geçen süreyle (deltaTime) ölçeklemek, fizik hareketini sabit zaman adımında (fixed timestep) çalıştırmak",
+      "Yüksek FPS'li cihazlarda karakter hızını elle düşürmek",
+      "Karakterin konumunu her karede küçük bir rastgele düzeltmeyle dengelemek"
+    ],
+    correctLetter: "B",
+    measured: "Kare hızından bağımsız hareket, deltaTime, fixed timestep."
+  },
+  {
+    id: 2,
+    text: "Hızlı giden mermiler bazen ince duvarların içinden geçip arkadaki düşmanı vuruyor. Çarpışma kontrolü her karede yalnızca merminin o anki konumunda yapılıyor. Sorunu kalıcı olarak nasıl çözersiniz?",
+    options: [
+      "Tüm duvarları mermi hızına yetecek kadar kalınlaştırmak",
+      "Mermi hızını düşürmek",
+      "Hızlı nesnelerde sürekli çarpışma algılaması (CCD) kullanmak ya da önceki ve yeni konum arasında ışın/şekil taraması (raycast/sweep) yapmak",
+      "Performans için çarpışma kontrolünü her 10 karede bir yapmak"
+    ],
+    correctLetter: "C",
+    measured: "Tunneling, sürekli çarpışma algılama, raycast."
+  },
+  {
+    id: 3,
+    text: "Bir düşman yapay zekâsının devriye, kovalama, saldırı ve kaçma davranışları iç içe geçmiş uzun if-else bloklarına dönüşmüş. Yeni davranış eklemek ve hata ayıklamak zorlaşmış. En sürdürülebilir yaklaşım hangisidir?",
+    options: [
+      "Durumları ve geçiş koşullarını sonlu durum makinesi (FSM) veya davranış ağacı (behavior tree) ile açıkça modellemek",
+      "Tüm davranışları tek bir Update fonksiyonunda tutup bol yorum satırı eklemek",
+      "Düşmanların davranışını rastgele seçtirmek",
+      "Her düşman türü için kodu kopyalayıp ayrı ayrı düzenlemek"
+    ],
+    correctLetter: "A",
+    measured: "Oyun yapay zekâsı, durum makinesi, davranış ağacı."
+  },
+  {
+    id: 4,
+    text: "Bir platform oyununda oyuncular 'zıpla tuşuna bastım ama zıplamadı' diye şikâyet ediyor. Kayıtlar, oyuncuların platform kenarından düştükten birkaç milisaniye sonra ya da yere inmeden hemen önce tuşa bastığını gösteriyor. En iyi çözüm hangisidir?",
+    options: [
+      "Zıplama gücünü artırmak",
+      "Yerçekimini azaltmak",
+      "Oyunculara daha erken basmayı öğreten bir eğitim bölümü eklemek",
+      "Kenardan ayrıldıktan sonra kısa bir süre zıplamaya izin vermek (coyote time) ve yere inmeden hemen önce basılan zıplamayı tamponlamak (input buffering)"
+    ],
+    correctLetter: "D",
+    measured: "Oyun hissi (game feel), girdi toleransı, coyote time."
+  },
+  {
+    id: 5,
+    text: "Hızlı ateş eden bir silahta her mermi atışta yeni nesne olarak oluşturuluyor ve çarpınca yok ediliyor. Yoğun çatışmalarda çöp toplayıcı (garbage collector) kaynaklı anlık donmalar yaşanıyor. Ne yaparsınız?",
+    options: [
+      "Oyunculara daha güçlü işlemci önermek",
+      "Nesne havuzu (object pooling) kurup mermileri önceden oluşturmak ve yeniden kullanmak",
+      "Mermileri yok etmeyip sahnede görünmez bırakmak",
+      "Çöp toplayıcıyı tamamen kapatmak"
+    ],
+    correctLetter: "B",
+    measured: "Bellek yönetimi, object pooling, GC kaynaklı takılmalar."
+  },
+  {
+    id: 6,
+    text: "Silah hasarı, düşman canı ve eşya fiyatları kodun içine sabit olarak yazılmış. Tasarımcılar her denge değişikliği için programcının kodu değiştirip yeni sürüm almasını bekliyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Tüm değerleri koddaki tek bir sabitler dosyasında toplamak",
+      "Tasarımcılara programlama öğretip kodu kendilerinin değiştirmesini istemek",
+      "Değerleri editörden düzenlenebilen veri varlıklarına veya tablolara (ör. ScriptableObject, veri tablosu) taşıyarak veri odaklı bir yapı kurmak",
+      "Denge değişikliklerini yalnızca büyük sürümlerde toplu yapmak"
+    ],
+    correctLetter: "C",
+    measured: "Veri odaklı tasarım, tasarımcı–programcı iş akışı."
+  },
+  {
+    id: 7,
+    text: "Oyun 60 FPS hedefliyor (kare başına yaklaşık 16,6 ms). Profiler'da bir karede işlemci (CPU) 9 ms, ekran kartı (GPU) 24 ms harcıyor. Optimizasyona nereden başlarsınız?",
+    options: [
+      "Oyun mantığı kodunu (CPU) optimize etmek",
+      "Darboğaz GPU'da olduğu için üst üste çizim (overdraw), shader maliyeti, çözünürlük ve ekran sonrası (post-process) efektleri incelemek",
+      "Fizik adımını daha sık çalıştırmak",
+      "Ses dosyalarını sıkıştırmak"
+    ],
+    correctLetter: "B",
+    measured: "Kare bütçesi, CPU/GPU darboğaz analizi, profiling."
+  },
+  {
+    id: 8,
+    text: "Açık bir alanda binlerce aynı ağaç modeli var. Profiler, çizim çağrısı (draw call) sayısının çok yüksek olduğunu ve işlemcinin çizim komutlarını hazırlarken darboğaz oluşturduğunu gösteriyor. En uygun çözüm hangisidir?",
+    options: [
+      "Her ağaca ayrı bir materyal atamak",
+      "Ağaçları daha yüksek poligonlu modellerle değiştirmek",
+      "Aynı model ve materyali paylaşan nesneleri GPU instancing veya batching ile tek çağrıda çizmek, uzaktaki ağaçlarda ayrıntı seviyesi (LOD) kullanmak",
+      "Tüm ağaçlarda gerçek zamanlı gölgeleri açmak"
+    ],
+    correctLetter: "C",
+    measured: "Draw call azaltma, GPU instancing, LOD."
+  },
+  {
+    id: 9,
+    text: "Açık dünya bir oyunun haritası belleğe tek seferde sığmıyor. Yapımcı, bölge geçişlerinde yükleme ekranı görmek istemiyor. En uygun mimari hangisidir?",
+    options: [
+      "Oyuncunun konumuna göre bölgeleri arka planda yükleyip uzaktakileri boşaltan bir akış (level streaming) sistemi kurmak",
+      "Tüm haritayı oyun açılışında belleğe yüklemek",
+      "Haritayı belleğe sığacak kadar küçültmek",
+      "Bölge geçişlerinde oyunu birkaç saniye dondurmak"
+    ],
+    correctLetter: "A",
+    measured: "Bellek bütçesi, level streaming, asenkron yükleme."
+  },
+  {
+    id: 10,
+    text: "Uzaktaki binaların yüzeylerinde kamera hareket ettikçe titreşen, birbirine karışan dokular (z-fighting) görülüyor. Kamera ayarlarında yakın kırpma düzlemi (near plane) 0.001 olarak girilmiş. En doğru yaklaşım hangisidir?",
+    options: [
+      "Doku çözünürlüklerini artırmak",
+      "Yakın kırpma düzlemini gereksiz küçük tutmamak, derinlik hassasiyetini artırmak (ör. reversed-Z) ve çakışan yüzeyleri birbirinden ayırmak",
+      "Kenar yumuşatmayı (anti-aliasing) kapatmak",
+      "Sahnedeki ışık sayısını artırmak"
+    ],
+    correctLetter: "B",
+    measured: "Derinlik tamponu hassasiyeti, z-fighting, kamera ayarları."
+  },
+  {
+    id: 11,
+    text: "Sahnede 1000 düşman var ve her biri kendi güncellemesinde en yakın hedefi bulmak için diğer tüm nesneleri tek tek tarıyor. Düşman sayısı arttıkça kare hızı hızla düşüyor. En etkili iyileştirme hangisidir?",
+    options: [
+      "Her düşmana ayrı bir iş parçacığı (thread) açmak",
+      "Aramayı daha doğru olsun diye her karede iki kez yapmak",
+      "Düşman sayısını 10 ile sınırlamak",
+      "Uzamsal bölümleme (grid, quadtree vb.) ile yakın nesne sorgularını hızlandırmak ve güncellemeleri toplu, veri odaklı (ör. ECS) işlemek"
+    ],
+    correctLetter: "D",
+    measured: "Algoritmik karmaşıklık, uzamsal bölümleme, ECS."
+  },
+  {
+    id: 12,
+    text: "Bir mobil oyun ilk dakikalarda akıcı, ancak 10 dakika sonra telefon ısınıyor ve kare hızı düzensizce düşmeye başlıyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Kare hızı sınırını kaldırıp cihazın verebildiği en yüksek FPS'de çalıştırmak",
+      "Isınma kaynaklı performans kısmayı (thermal throttling) hesaba katıp kare hızını uygun bir hedefe sabitlemek, sürekli yükü azaltmak ve gerektiğinde kaliteyi dinamik ayarlamak",
+      "Yalnızca en yüksek grafik ayarlarını sunmak",
+      "Oyunculara telefonlarını soğutmalarını önermek"
+    ],
+    correctLetter: "B",
+    measured: "Mobil performans, termal kısma, dinamik kalite."
+  },
+  {
+    id: 13,
+    text: "MDA çerçevesine (Mekanik – Dinamik – Estetik) göre bir tasarımcı oyuncuda 'keşif' hissi uyandırmak istiyor. Tasarımcı bu hedefe hangi katman üzerinden doğrudan müdahale edebilir?",
+    options: [
+      "Estetik katmanına; oyuncunun duygusunu doğrudan belirleyerek",
+      "Dinamiklere; oyuncu davranışını kodla zorlayarak",
+      "Mekaniklere (kurallar, harita yapısı, ödüller); dinamikler ve estetik bunların oyuncuyla etkileşiminden ortaya çıkar",
+      "Hiçbirine; keşif hissi tamamen oyuncuya bağlıdır"
+    ],
+    correctLetter: "C",
+    measured: "MDA çerçevesi, tasarım katmanları."
+  },
+  {
+    id: 14,
+    text: "Oyun testlerinde oyuncuların yaklaşık %60'ı üçüncü bölümde oyunu bırakıyor. Bu bölümde iki yeni mekanik aynı anda tanıtılıyor ve zorluk birden artıyor. En doğru tasarım yaklaşımı hangisidir?",
+    options: [
+      "Telemetri ve oyun testi verileriyle takılma noktalarını bulup zorluğu kademeli artırmak; yeni mekanikleri önce güvenli bir ortamda tek tek öğretmek",
+      "Üçüncü bölümü oyundan tamamen çıkarmak",
+      "Zorluk seçeneklerini kaldırıp tüm oyunculara aynı deneyimi yaşatmak",
+      "Oyunculara daha fazla can vermek ve başka hiçbir şeyi değiştirmemek"
+    ],
+    correctLetter: "A",
+    measured: "Zorluk eğrisi, öğretici tasarım, playtest."
+  },
+  {
+    id: 15,
+    text: "Oyuncular büyük bir bölümde ana yolu bulamıyor ve sürekli kayboluyor. Sanat yönetmeni ekrana ok veya yazı eklenmesini istemiyor. En uygun seviye tasarımı çözümü hangisidir?",
+    options: [
+      "Ekranda sürekli yanıp sönen bir ok göstermek",
+      "Bölümü tek bir düz koridora dönüştürmek",
+      "Kaybolan oyunculara süre cezası vermek",
+      "Işık, renk kontrastı, belirgin yer işaretleri (landmark) ve görüş hatlarıyla oyuncuyu görsel olarak yönlendirmek"
+    ],
+    correctLetter: "D",
+    measured: "Görsel yönlendirme, seviye tasarımı, oyuncu akışı."
+  },
+  {
+    id: 16,
+    text: "Çevrim içi bir oyunda oyuncular altını çok hızlı biriktiriyor; birkaç hafta sonra eşyaların değeri düşüyor ve yeni oyuncular ekonomide geri kalıyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Altın kazanımını tamamen kaldırmak",
+      "Ekonomiyi kaynak (source) ve harcama/havuz (sink) akışları olarak modelleyip kazanım ve harcama noktalarını oyun verisine göre dengelemek",
+      "Tüm eşya fiyatlarını her hafta iki katına çıkarmak",
+      "Yeni oyunculara başlangıçta çok miktarda altın vermek"
+    ],
+    correctLetter: "B",
+    measured: "Oyun ekonomisi, source/sink dengesi."
+  },
+  {
+    id: 17,
+    text: "Bir strateji oyununda oyuncuların neredeyse tamamı aynı birlik türünü üretiyor; çünkü bu birlik her durumda en iyi sonucu veriyor (baskın strateji). Diğer birlikler kullanılmıyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Baskın birliği oyundan tamamen kaldırmak",
+      "Diğer birliklere rastgele güç artışları eklemek",
+      "Her birliğe belirgin artı ve eksiler (trade-off) verip birbirine karşı üstünlük ilişkileri kurarak farklı durumlarda farklı seçimlerin anlamlı olmasını sağlamak",
+      "Oyunculara bu birliği kullanmamalarını tavsiye eden bir ipucu göstermek"
+    ],
+    correctLetter: "C",
+    measured: "Oyun dengesi, anlamlı seçimler, baskın strateji."
+  },
+  {
+    id: 18,
+    text: "Yeni bir bölüm için sanat ekibi hemen ayrıntılı modeller ve dokular üretmeye başlamak istiyor. Bölümün oynanışı henüz hiç test edilmedi. En doğru üretim sırası hangisidir?",
+    options: [
+      "Önce basit geometrilerle (greybox / blockout) bölümü kurup oynanışı test etmek, akış onaylandıktan sonra ayrıntılı sanat üretimine geçmek",
+      "Bölümün tasarımını tamamen sanatçıların hayal gücüne bırakmak",
+      "Oynanış testini oyun bittikten sonra yapmak",
+      "Önce tüm dokuları üretip bölümü sonra bunlara göre tasarlamak"
+    ],
+    correctLetter: "A",
+    measured: "Greybox, yinelemeli üretim, seviye tasarımı süreci."
+  },
+  {
+    id: 19,
+    text: "Bir karakter sanatçısının hazırladığı 2 milyon poligonlu model oyunda performansı ciddi düşürüyor. Yönetmen yüzdeki ayrıntıların kaybolmasını istemiyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Modeli olduğu gibi kullanıp diğer nesneleri sadeleştirmek",
+      "Retopoloji ile düşük poligonlu bir model üretip yüksek ayrıntıyı normal haritasına aktarmak (baking) ve ayrıntı seviyeleri (LOD) oluşturmak",
+      "Doku çözünürlüğünü 8K'ya çıkarmak",
+      "Karakteri yalnızca ara sahnelerde göstermek"
+    ],
+    correctLetter: "B",
+    measured: "Retopoloji, normal map baking, LOD."
+  },
+  {
+    id: 20,
+    text: "Su yüzeyi için yazılan bir shader, her pikselde pahalı döngüler ve dallanmalar çalıştırıyor; masaüstünde sorun yok ama mobilde kare hızı yarıya düşüyor. Teknik sanatçı olarak ne yaparsınız?",
+    options: [
+      "Shader'ı her nesne için ayrı kopyalayıp ayrı ayrı ayarlamak",
+      "Ekran çözünürlüğünü artırmak",
+      "Daha gerçekçi görünmesi için doku örnekleme sayısını artırmak",
+      "Pikselden bağımsız hesapları vertex aşamasına veya önceden hesaplanmış dokulara (LUT) taşımak, dallanmayı azaltmak ve uygun yerlerde düşük hassasiyet kullanmak"
+    ],
+    correctLetter: "D",
+    measured: "Shader optimizasyonu, mobil GPU kısıtları."
+  },
+  {
+    id: 21,
+    text: "Sanatçılar modelleri farklı ölçek, eksen yönü ve dosya adlandırmasıyla dışa aktarıyor; programcılar her içe aktarmada motor içinde elle düzeltme yapıyor. En kalıcı çözüm hangisidir?",
+    options: [
+      "Her sanatçının yanına bir programcı atamak",
+      "Ölçek, eksen ve adlandırma standardı belirleyip içe aktarma (import) sürecini doğrulayan ve otomatik düzelten araçlar/betikler yazmak",
+      "Hataları oyun yayınlandıktan sonra toplu düzeltmek",
+      "Sanatçıların oyun motorunu kullanmasını yasaklamak"
+    ],
+    correctLetter: "B",
+    measured: "Sanat üretim hattı (art pipeline), araç geliştirme."
+  },
+  {
+    id: 22,
+    text: "Konsol sürümünde doku belleği bütçeyi aşıyor ve bazı bölümlerde dokular geç yükleniyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Platforma uygun GPU doku sıkıştırma formatları (BC, ASTC vb.), mipmap ve doku atlası kullanıp nesnenin ekrandaki önemine göre çözünürlük bütçesi belirlemek",
+      "Tüm dokuları kaliteyi korumak için sıkıştırılmamış PNG olarak tutmak",
+      "Bellek kazanmak için mipmap'leri kapatmak",
+      "Dokuları rastgele seçip küçültmek"
+    ],
+    correctLetter: "A",
+    measured: "Doku sıkıştırma, mipmap, bellek bütçesi."
+  },
+  {
+    id: 23,
+    text: "Büyük patlama efektleri ekranı kapladığında kare hızı ciddi biçimde düşüyor. İnceleme, sorunun ekranda üst üste binen çok sayıda büyük, yarı saydam parçacıktan kaynaklandığını gösteriyor. En uygun çözüm hangisidir?",
+    options: [
+      "Daha etkileyici olması için parçacık sayısını artırmak",
+      "Patlamaları oyundan tamamen kaldırmak",
+      "Üst üste binen saydam pikselleri (overdraw) azaltmak için parçacık sayısı ve boyutunu düşürmek, doku animasyonu (flipbook) kullanmak ve efekt kalitesini mesafeye göre ayarlamak",
+      "Parçacıklara gerçek zamanlı gölge eklemek"
+    ],
+    correctLetter: "C",
+    measured: "VFX optimizasyonu, overdraw, flipbook."
+  },
+  {
+    id: 24,
+    text: "Karakter yürümeden koşmaya geçerken ayakları yerde kayıyor gibi görünüyor (foot sliding). Karakterin hareket hızı ile animasyonun hızı birbirinden bağımsız ayarlanmış. En doğru çözüm hangisidir?",
+    options: [
+      "Animasyonu her zaman iki kat hızlı oynatmak",
+      "Karakter hızını animasyondan bağımsız olarak rastgele değiştirmek",
+      "Animasyonlar arasında yumuşak geçişi kaldırıp ani geçiş yapmak",
+      "Hareket hızını animasyon hızıyla eşleyen bir geçiş ağacı (blend tree), kök hareketi (root motion) ve ayak IK'sı kullanmak"
+    ],
+    correctLetter: "D",
+    measured: "Animasyon sistemi, blend tree, root motion, IK."
+  },
+  {
+    id: 25,
+    text: "Çevrim içi bir aksiyon oyununda sunucu otoriter: her hareketin sonucu sunucudan gelince ekranda gösteriliyor. Oyuncular tuşa bastıktan yaklaşık 150 ms sonra karakterin hareket ettiğini söylüyor. En dengeli çözüm hangisidir?",
+    options: [
+      "İstemcinin girdiyi hemen uygulayıp sonucu tahmin etmesi (client-side prediction), sunucu durumu gelince sıra numaralı girdilerle farkı düzeltmesi (server reconciliation)",
+      "Oyun durumunun otoritesini tamamen istemciye vermek",
+      "Sunucunun gönderdiği güncelleme sıklığını azaltmak",
+      "Oyunculara düşük gecikmeli internet paketi önermek"
+    ],
+    correctLetter: "A",
+    measured: "Client-side prediction, server reconciliation."
+  },
+  {
+    id: 26,
+    text: "Çok oyunculu bir oyunda istemci sunucuya 'rakibe 100 hasar verdim' mesajı gönderiyor ve sunucu bunu olduğu gibi kabul ediyor. Hileciler kısa sürede bu açığı kullanmaya başlıyor. En doğru tasarım hangisidir?",
+    options: [
+      "Mesajları şifrelemek yeterlidir",
+      "Sunucuyu otoriter yapmak: istemci yalnızca girdi/niyet gönderir, hasarı ve sonuçları sunucu hesaplayıp doğrular",
+      "Hasar değerine bir üst sınır koyup mesajları kabul etmeye devam etmek",
+      "Hilecileri yalnızca oyuncu şikâyetleriyle tespit etmek"
+    ],
+    correctLetter: "B",
+    measured: "Otoriter sunucu, hile önleme."
+  },
+  {
+    id: 27,
+    text: "Sunucu dünyanın anlık görüntüsünü (snapshot) saniyede 20 kez gönderiyor. Diğer oyuncuların karakterleri ekranda kesik kesik, ışınlanıyormuş gibi hareket ediyor. En uygun çözüm hangisidir?",
+    options: [
+      "Her anlık görüntü geldiğinde karakteri anında yeni konuma koymak",
+      "Bant genişliği için anlık görüntü sıklığını saniyede 1'e düşürmek",
+      "Gelen anlık görüntüleri küçük bir gecikmeyle tamponlayıp iki durum arasında ara değer hesaplamak (entity interpolation)",
+      "Diğer oyuncuları ekranda gizlemek"
+    ],
+    correctLetter: "C",
+    measured: "Entity interpolation, snapshot tamponlama."
+  },
+  {
+    id: 28,
+    text: "Çevrim içi bir nişancı oyununda oyuncu ekranında hedefi tam ortadan vurduğunu görüyor, ancak sunucu 'ıskaladın' diyor. Oyuncunun gecikmesi yaklaşık 100 ms. En doğru çözüm hangisidir?",
+    options: [
+      "İsabet hesabını tamamen istemciye bırakmak",
+      "Mermi hızını artırmak",
+      "Tüm vuruş kutularını (hitbox) çok büyütmek",
+      "Sunucunun atış anındaki gecikmeyi hesaba katıp hedeflerin geçmiş konumlarını geri sararak isabeti o ana göre doğrulaması (lag compensation)"
+    ],
+    correctLetter: "D",
+    measured: "Lag compensation, sunucu tarafı isabet doğrulama."
+  },
+  {
+    id: 29,
+    text: "64 oyunculu bir oyunda sunucu her karede tüm oyun durumunu tüm oyunculara gönderiyor ve bant genişliği sınırı aşılıyor. En etkili iyileştirme hangisidir?",
+    options: [
+      "Yalnızca değişen verileri (delta), oyuncunun ilgi alanındaki nesneleri (interest management) ve sıkıştırılmış/nicemlenmiş değerleri göndermek",
+      "Paketleri daha sık göndermek",
+      "Tüm durumu okunabilir olsun diye JSON metni olarak göndermek",
+      "Oyuncu sayısını ikiye indirmek"
+    ],
+    correctLetter: "A",
+    measured: "Bant genişliği optimizasyonu, delta sıkıştırma, interest management."
+  },
+  {
+    id: 30,
+    text: "Çevrim içi bir gerçek zamanlı strateji oyununda her oyuncunun yüzlerce birimi var. Tüm birimlerin konumunu sürekli ağ üzerinden göndermek çok pahalı. Bu tür oyunlarda yaygın kullanılan yaklaşım hangisidir?",
+    options: [
+      "Her karede tüm birimlerin konumunu tüm oyunculara göndermek",
+      "Oyuncuların yalnızca komutlarını paylaşıp herkesin aynı deterministik simülasyonu çalıştırdığı kilitli adım (deterministic lockstep) modeli; kayan nokta farkları gibi deterministikliği bozan etkenlere dikkat etmek",
+      "Birim konumlarını istemciler arasında rastgele aralıklarla eşitlemek",
+      "Sunucuyu kaldırıp her oyuncunun kendi kopyasını bağımsız oynamasına izin vermek"
+    ],
+    correctLetter: "B",
+    measured: "Deterministic lockstep, komut tabanlı senkronizasyon."
+  },
+];
+
+export const GM_DV_MATRIX = {
+  "Q1": { "GM-DV": 0.90, gameplay: 0.95, engine: 0.26, netcode: 0.58, techart: 0.07, leveldesign: 0.05 },
+  "Q2": { "GM-DV": 0.85, gameplay: 0.90, engine: 0.28, netcode: 0.39, techart: 0.03, leveldesign: 0.05 },
+  "Q3": { "GM-DV": 0.85, gameplay: 0.95, leveldesign: 0.37, engine: 0.13, netcode: 0.19, techart: 0.03 },
+  "Q4": { "GM-DV": 0.85, gameplay: 0.90, leveldesign: 0.65, engine: 0.04, techart: 0.07, netcode: 0.10 },
+  "Q5": { "GM-DV": 0.85, gameplay: 0.85, engine: 0.30, techart: 0.13, netcode: 0.29, leveldesign: 0.00 },
+  "Q6": { "GM-DV": 0.85, gameplay: 0.85, leveldesign: 0.65, techart: 0.27, engine: 0.09, netcode: 0.10 },
+  "Q7": { "GM-DV": 0.90, engine: 0.95, techart: 0.50, gameplay: 0.10, netcode: 0.10, leveldesign: 0.05 },
+  "Q8": { "GM-DV": 0.85, engine: 0.90, techart: 0.54, gameplay: 0.07, leveldesign: 0.14, netcode: 0.00 },
+  "Q9": { "GM-DV": 0.85, engine: 0.90, leveldesign: 0.47, techart: 0.20, gameplay: 0.10, netcode: 0.19 },
+  "Q10": { "GM-DV": 0.80, engine: 0.90, techart: 0.47, leveldesign: 0.09, gameplay: 0.02, netcode: 0.00 },
+  "Q11": { "GM-DV": 0.85, engine: 0.90, gameplay: 0.34, netcode: 0.58, techart: 0.03, leveldesign: 0.05 },
+  "Q12": { "GM-DV": 0.80, engine: 0.85, techart: 0.40, gameplay: 0.10, netcode: 0.10, leveldesign: 0.05 },
+  "Q13": { "GM-DV": 0.90, leveldesign: 0.95, gameplay: 0.19, techart: 0.07, engine: 0.00, netcode: 0.00 },
+  "Q14": { "GM-DV": 0.90, leveldesign: 0.95, gameplay: 0.22, techart: 0.03, engine: 0.02, netcode: 0.10 },
+  "Q15": { "GM-DV": 0.85, leveldesign: 0.90, techart: 0.37, gameplay: 0.07, engine: 0.02, netcode: 0.00 },
+  "Q16": { "GM-DV": 0.85, leveldesign: 0.90, gameplay: 0.19, netcode: 0.29, engine: 0.00, techart: 0.00 },
+  "Q17": { "GM-DV": 0.85, leveldesign: 0.90, gameplay: 0.24, netcode: 0.19, engine: 0.00, techart: 0.00 },
+  "Q18": { "GM-DV": 0.85, leveldesign: 0.90, techart: 0.30, gameplay: 0.17, engine: 0.04, netcode: 0.00 },
+  "Q19": { "GM-DV": 0.85, techart: 0.95, engine: 0.26, leveldesign: 0.09, gameplay: 0.02, netcode: 0.00 },
+  "Q20": { "GM-DV": 0.85, techart: 0.90, engine: 0.36, gameplay: 0.02, leveldesign: 0.00, netcode: 0.00 },
+  "Q21": { "GM-DV": 0.80, techart: 0.90, engine: 0.19, gameplay: 0.10, leveldesign: 0.14, netcode: 0.10 },
+  "Q22": { "GM-DV": 0.80, techart: 0.90, engine: 0.32, leveldesign: 0.09, gameplay: 0.02, netcode: 0.00 },
+  "Q23": { "GM-DV": 0.85, techart: 0.90, engine: 0.30, gameplay: 0.07, leveldesign: 0.09, netcode: 0.00 },
+  "Q24": { "GM-DV": 0.80, techart: 0.85, gameplay: 0.31, engine: 0.13, netcode: 0.19, leveldesign: 0.05 },
+  "Q25": { "GM-DV": 0.90, netcode: 0.95, gameplay: 0.27, engine: 0.13, leveldesign: 0.05, techart: 0.00 },
+  "Q26": { "GM-DV": 0.85, netcode: 0.95, gameplay: 0.22, engine: 0.09, leveldesign: 0.09, techart: 0.00 },
+  "Q27": { "GM-DV": 0.85, netcode: 0.90, gameplay: 0.22, engine: 0.15, techart: 0.07, leveldesign: 0.00 },
+  "Q28": { "GM-DV": 0.85, netcode: 0.90, gameplay: 0.24, engine: 0.11, leveldesign: 0.09, techart: 0.00 },
+  "Q29": { "GM-DV": 0.80, netcode: 0.90, engine: 0.19, gameplay: 0.10, leveldesign: 0.05, techart: 0.00 },
+  "Q30": { "GM-DV": 0.85, netcode: 0.90, engine: 0.21, gameplay: 0.19, leveldesign: 0.14, techart: 0.00 },
+};
+
+// --- GRAFİK TASARIM (GR-DS) — 30 SORU ---
+// Kapsam: O*NET 27-1024.00 (Graphic Designers), Adobe Certified Professional (Visual Design /
+// Graphic Design & Illustration) sınav hedefleri, W3C WCAG 2.2 (1.4.1, 1.4.3, 1.4.11, 2.3.1),
+// matbaa baskı öncesi (prepress) kontrol listeleri: taşma payı, 300 ppi, CMYK, zengin siyah, PDF/X.
+// Sırasıyla 6'şar soru: brand, uiux, motion, illustration, print.
+
+export const GR_DS_QUESTIONS = [
+  {
+    id: 1,
+    text: "Yeni tasarlanan bir logo büyük ekranda çok iyi görünüyor; ancak tarayıcı sekmesindeki küçük simgede (favicon) ve kartvizitte ince ayrıntılar kayboluyor, logo tanınmıyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Logoyu yüksek çözünürlüklü bir JPEG olarak kaydedip her yerde onu kullanmak",
+      "Küçük kullanımlarda ayrıntıları daha da artırmak",
+      "Logoyu vektör olarak tasarlayıp küçük boyutlar için sadeleştirilmiş varyasyonlar (ör. yalnızca simge) ve minimum kullanım boyutu tanımlamak",
+      "Logoyu her kullanımda farklı bir renkle göstermek"
+    ],
+    correctLetter: "C",
+    measured: "Ölçeklenebilir logo, duyarlı (responsive) kimlik, minimum boyut."
+  },
+  {
+    id: 2,
+    text: "Bir şirketin farklı ekipleri logoyu esnetiyor, rengini değiştiriyor ve kenarına slogan yapıştırıyor. Marka her mecrada farklı görünüyor. En kalıcı çözüm hangisidir?",
+    options: [
+      "Logo güvenli alanı, minimum boyut, renk kodları (CMYK/RGB/HEX/Pantone), tipografi ve yanlış kullanım örneklerini içeren bir marka kılavuzu ile hazır şablonlar hazırlayıp paylaşmak",
+      "Ekiplerin logoyu kullanmasını tamamen yasaklamak",
+      "Her ekibin kendi logosunu tasarlamasına izin vermek",
+      "Logo dosyasını yalnızca e-postayla herkese göndermek"
+    ],
+    correctLetter: "A",
+    measured: "Marka kılavuzu, kimlik tutarlılığı."
+  },
+  {
+    id: 3,
+    text: "Bir markanın turuncu rengi ekranda canlı görünürken basılı broşürlerde soluk ve kahverengimsi çıkıyor. Tasarım dosyası RGB renk modunda hazırlanmış. En doğru çözüm hangisidir?",
+    options: [
+      "Monitörün parlaklığını düşürerek ekran görüntüsünü baskıya benzetmek",
+      "RGB ile CMYK renk uzayları arasındaki renk aralığı (gamut) farkını hesaba katıp baskı için ayrı CMYK veya Pantone (spot) karşılığı tanımlamak ve renk profilleriyle prova (proof) almak",
+      "Baskıyı daha kalın kağıda yaptırmak",
+      "Dosyayı RGB bırakıp renk dönüşümünü tamamen matbaaya bırakmak"
+    ],
+    correctLetter: "B",
+    measured: "Renk uzayları, gamut, marka rengi yönetimi."
+  },
+  {
+    id: 4,
+    text: "Bir marka hem başlıklarda hem uzun gövde metinlerinde aynı süslü (dekoratif) yazı tipini kullanıyor. Kullanıcılar uzun metinleri okumakta zorlandığını söylüyor. En doğru tipografi kararı hangisidir?",
+    options: [
+      "Her başlık için farklı bir yazı tipi kullanmak",
+      "Tüm metni büyük harfle yazmak",
+      "Dekoratif yazı tipini gövdede de kullanıp punto büyütmek",
+      "Dekoratif yazı tipini başlıklarla sınırlayıp gövde için okunaklı ve başlıkla uyumlu bir aile seçmek; kullanılan aile sayısını az tutmak"
+    ],
+    correctLetter: "D",
+    measured: "Tipografik hiyerarşi, okunabilirlik, font eşleştirme."
+  },
+  {
+    id: 5,
+    text: "Kırk yıllık köklü bir marka tamamen yeni bir görsel kimlik istiyor. Ancak sadık müşterilerin markayı tanımaması riski var. En doğru yaklaşım hangisidir?",
+    options: [
+      "Tüm eski unsurları silip sıfırdan başlamak",
+      "Risk almamak için hiçbir şeyi değiştirmemek",
+      "Mevcut kimliğin tanınan unsurlarını (renk, biçim, ses tonu) inceleyip koruyarak evrimsel bir yenileme yapmak ve hedef kitleyle test etmek",
+      "Pazar lideri rakibin kimliğine benzer bir tasarım yapmak"
+    ],
+    correctLetter: "C",
+    measured: "Marka yenileme, marka değeri (brand equity), kullanıcı testi."
+  },
+  {
+    id: 6,
+    text: "Bir müşteri yalnızca 'modern ve şık bir şey istiyorum' diyerek yeni kimlik tasarımı talep ediyor. Tasarıma başlamadan önce en doğru adım hangisidir?",
+    options: [
+      "Hemen birkaç logo çizip müşteriye göndermek",
+      "Hedef kitle, iletişim amacı, rakipler, kullanım yerleri ve kısıtları içeren bir tasarım özeti (brief) çıkarıp ilham panosu (moodboard) ile beklentiyi netleştirmek",
+      "Müşterinin sevdiği renkleri sorup tasarımı tamamen ona bırakmak",
+      "O an popüler olan bir şablonu doğrudan kullanmak"
+    ],
+    correctLetter: "B",
+    measured: "Tasarım özeti (brief), gereksinim analizi, moodboard."
+  },
+  {
+    id: 7,
+    text: "Bir web uygulamasında açık gri (#AAAAAA) metinler beyaz zemin üzerinde kullanılmış. Erişilebilirlik denetimi bu metinler nedeniyle başarısız oluyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Metni koyulaştırarak normal metin için en az 4.5:1, büyük metin için en az 3:1 kontrast oranını (WCAG AA) sağlamak",
+      "Metni italik yapmak",
+      "Yazı boyutunu bir punto artırmak",
+      "Kontrastı yalnızca görme güçlüğü olanlar için hazırlanan ayrı bir sayfada artırmak"
+    ],
+    correctLetter: "A",
+    measured: "Renk kontrastı, WCAG 1.4.3, erişilebilirlik."
+  },
+  {
+    id: 8,
+    text: "Bir kayıt formunda hatalı alanlar yalnızca kenarlığın kırmızıya dönmesiyle belirtiliyor. Renk körü kullanıcılar hangi alanın hatalı olduğunu anlayamıyor. En doğru tasarım hangisidir?",
+    options: [
+      "Kırmızıyı daha parlak bir tonla değiştirmek",
+      "Tüm hataları yalnızca form gönderildikten sonra sayfanın en üstünde listelemek",
+      "Rengin yanında simge ve açıklayıcı hata metniyle bilgiyi ilgili alanın yanında vermek; bilgiyi yalnızca renge bağlamamak",
+      "Hatalı alanları titretmek"
+    ],
+    correctLetter: "C",
+    measured: "Rengin tek başına kullanılmaması (WCAG 1.4.1), form tasarımı."
+  },
+  {
+    id: 9,
+    text: "Bir uygulamanın açılış ekranında beş farklı buton aynı renk ve boyutta yan yana duruyor. Kullanıcı testlerinde katılımcılar asıl istenen eylemi geç fark ediyor. En etkili yaklaşım hangisidir?",
+    options: [
+      "Tüm butonları büyütmek",
+      "Butonlara yanıp sönen animasyon eklemek",
+      "Seçenek artsın diye buton sayısını çoğaltmak",
+      "Birincil eylemi renk, boyut ve konumla belirginleştirip ikincil eylemleri görsel olarak geri planda tutmak (görsel hiyerarşi)"
+    ],
+    correctLetter: "D",
+    measured: "Görsel hiyerarşi, eylem çağrısı (CTA) tasarımı."
+  },
+  {
+    id: 10,
+    text: "Ekip yeni arayüz tasarımının iyi olduğundan emin ve kullanıcı testine zaman ayırmak istemiyor. Yayına iki hafta var. En doğru yaklaşım hangisidir?",
+    options: [
+      "Az sayıda gerçek kullanıcıyla görev tabanlı kullanılabilirlik testi yapıp gözlemlenen sorunlara göre tasarımı yinelemek",
+      "Tasarımı yalnızca ekip içi beğeni oylamasıyla onaylamak",
+      "Yayından sonra şikâyet gelirse değiştirmek",
+      "Kullanıcılara yalnızca tasarımı beğenip beğenmediklerini sormak"
+    ],
+    correctLetter: "A",
+    measured: "Kullanılabilirlik testi, kullanıcı odaklı tasarım."
+  },
+  {
+    id: 11,
+    text: "Büyüyen bir üründe 14 farklı gri tonu ve 9 farklı buton stili birikmiş; her yeni ekran farklı görünüyor. En sürdürülebilir çözüm hangisidir?",
+    options: [
+      "Her ekranı farklı bir tasarımcıya vermek",
+      "Renk, boşluk ve tipografi için tasarım belirteçleri (design tokens) ve yeniden kullanılabilir bileşen kütüphanesi içeren bir tasarım sistemi kurmak",
+      "Tüm gri tonlarını siyaha çevirmek",
+      "Eski ekranları olduğu gibi bırakıp yeni ekranlarda yine farklı stil kullanmak"
+    ],
+    correctLetter: "B",
+    measured: "Tasarım sistemi, design tokens, tutarlılık."
+  },
+  {
+    id: 12,
+    text: "Bir mobil uygulamada ikon butonlar çok küçük ve birbirine çok yakın; kullanıcılar sık sık yanlış butona dokunuyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Daha fazla buton sığsın diye ikonları daha da küçültmek",
+      "Yanlış dokunmaları yalnızca 'geri al' seçeneğiyle çözmek",
+      "Dokunma hedeflerini platform yönergelerindeki minimum boyuta (yaklaşık 44–48 pt/dp) getirip aralarına yeterli boşluk bırakmak",
+      "Masaüstü tasarımını küçültüp mobilde aynen kullanmak"
+    ],
+    correctLetter: "C",
+    measured: "Dokunma hedefi boyutu, mobil arayüz yönergeleri."
+  },
+  {
+    id: 13,
+    text: "Bir arayüzdeki kart açılma animasyonu mekanik ve robotik görünüyor. Animasyon başından sonuna sabit hızla (linear) ilerliyor. En doğru iyileştirme hangisidir?",
+    options: [
+      "Animasyon süresini 3 saniyeye çıkarmak",
+      "Hareketi sabit hız yerine yumuşatma eğrileriyle (ease-in / ease-out — 'yavaş başla, yavaş bitir' ilkesi) vermek",
+      "Animasyonun kare hızını düşürmek",
+      "Animasyonu tamamen kaldırmak"
+    ],
+    correctLetter: "B",
+    measured: "Animasyon ilkeleri, easing, slow in–slow out."
+  },
+  {
+    id: 14,
+    text: "Bir mobil uygulamada menü açılışı ve sayfa geçişleri yaklaşık 1,2 saniye süren animasyonlar içeriyor. Kullanıcılar uygulamanın 'ağır' hissettirdiğini söylüyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Animasyonları daha da yavaşlatıp dikkat çekici yapmak",
+      "Animasyonları her seferinde rastgele sürelerde oynatmak",
+      "Animasyon sırasında yükleme çubuğu göstermek",
+      "Arayüz geçişlerini kısa (genellikle birkaç yüz milisaniye) ve amaca hizmet eden şekilde ayarlamak, cihazdaki 'hareketi azalt' tercihine saygı göstermek"
+    ],
+    correctLetter: "D",
+    measured: "Mikro etkileşim süresi, amaçlı hareket."
+  },
+  {
+    id: 15,
+    text: "Bir tanıtım sayfasında arka planda sürekli kayan katmanlar (parallax) ve hızlı yanıp sönen ışık efektleri var. Bazı kullanıcılar baş dönmesi yaşadığını bildiriyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Kullanıcının 'hareketi azalt' tercihini (prefers-reduced-motion) desteklemek ve saniyede üçten fazla yanıp sönen içerikten kaçınmak",
+      "Efektleri daha parlak renklerle yapmak",
+      "Sayfaya bir uyarı metni koyup animasyonları aynen bırakmak",
+      "Animasyonları yalnızca mobil cihazlarda göstermek"
+    ],
+    correctLetter: "A",
+    measured: "Hareket erişilebilirliği, WCAG 2.3.1, reduced motion."
+  },
+  {
+    id: 16,
+    text: "Bir marka için 15 saniyelik hareketli grafik videosu hazırlanacak; video hem dikey (9:16) hem yatay (16:9) sosyal medya formatlarında yayınlanacak. En doğru üretim yaklaşımı hangisidir?",
+    options: [
+      "Yatay videoyu kırpıp dikeye çevirmek ve kenarda kalan metinlerin kesilmesini göze almak",
+      "Tek formatta üretip platformun otomatik uyarlamasına bırakmak",
+      "Kompozisyonu baştan çoklu en-boy oranına göre planlayıp metin ve logoyu güvenli alanlarda (safe area) tutmak, her format için ayrı düzen hazırlamak",
+      "Videoyu kare yapıp kenarlarını siyah bırakmak"
+    ],
+    correctLetter: "C",
+    measured: "Çoklu format üretimi, güvenli alan, kompozisyon."
+  },
+  {
+    id: 17,
+    text: "Bir tanıtım videosundaki hareketli yazılar (kinetik tipografi) çok hızlı geçiyor ve izleyiciler metni okuyamadığını söylüyor. En doğru iyileştirme hangisidir?",
+    options: [
+      "Yazı tipini daha ince yapmak",
+      "Daha fazla geçiş efekti eklemek",
+      "Metni ekranın dört bir yanına dağıtmak",
+      "Metnin ekranda okunacak kadar kalmasını sağlamak, aynı anda tek bir odak noktası tutmak ve hareketi anlamı destekleyecek kadar sınırlamak"
+    ],
+    correctLetter: "D",
+    measured: "Kinetik tipografi, okuma süresi, odak yönetimi."
+  },
+  {
+    id: 18,
+    text: "Bir web sitesinin açılışındaki logo animasyonu GIF olarak hazırlanmış; hem bulanık görünüyor hem de dosya boyutu çok büyük. En uygun çözüm hangisidir?",
+    options: [
+      "GIF'in çözünürlüğünü ve kare sayısını artırmak",
+      "Vektör tabanlı animasyon formatları (SVG/CSS animasyonu ya da Lottie gibi JSON tabanlı) kullanarak keskin ve hafif bir çıktı almak",
+      "Animasyonu sesi açık otomatik oynayan bir videoya çevirmek",
+      "Animasyonu tek bir sabit ekran görüntüsüyle değiştirmek"
+    ],
+    correctLetter: "B",
+    measured: "Web animasyon formatları, vektör animasyon, performans."
+  },
+  {
+    id: 19,
+    text: "Bir müşteri, sipariş ettiği illüstrasyonu hem kartvizitte hem de bina cephesindeki dev bir afişte kullanacak. En doğru üretim kararı hangisidir?",
+    options: [
+      "İllüstrasyonu vektör olarak çizmek ya da raster çalışılacaksa en büyük kullanım boyutuna yetecek çözünürlükte üretmek",
+      "72 ppi raster çizip afiş için büyütmek",
+      "Ekrandaki çalışmanın ekran görüntüsünü alıp kullanmak",
+      "Afiş sürümünü yeniden çizmeyi müşteriye bırakmak"
+    ],
+    correctLetter: "A",
+    measured: "Vektör–raster farkı, çözünürlük planlaması."
+  },
+  {
+    id: 20,
+    text: "Kalabalık bir sahne illüstrasyonunda izleyicinin gözü nereye bakacağını bilmiyor; her öğe aynı ayrıntı ve kontrastta çizilmiş. En doğru kompozisyon kararı hangisidir?",
+    options: [
+      "Tüm öğelere eşit ayrıntı vermeye devam etmek",
+      "Sahneye daha fazla öğe eklemek",
+      "Bir odak noktası belirleyip kontrast, ayrıntı yoğunluğu ve yönlendirici çizgilerle gözü oraya çekmek; ikincil alanları sadeleştirmek",
+      "Resmi siyah-beyaz yapmak"
+    ],
+    correctLetter: "C",
+    measured: "Kompozisyon, odak noktası, görsel akış."
+  },
+  {
+    id: 21,
+    text: "Bir gece sahnesi illüstrasyonunda ana karakter koyu arka planın içinde kayboluyor. En doğru renk ve ton çözümü hangisidir?",
+    options: [
+      "Karakteri daha doygun renklerle boyayıp açık–koyu değerlerine dokunmamak",
+      "Arka plana daha fazla ayrıntı eklemek",
+      "Tek çözüm olarak karakterin etrafına kalın bir dış çizgi çekmek",
+      "Karakter ile arka plan arasında değer (açık–koyu) kontrastı ve sıcak–soğuk renk ayrımı kurmak; okunabilirliği gri tonlamada kontrol etmek"
+    ],
+    correctLetter: "D",
+    measured: "Değer (value) kontrastı, renk sıcaklığı, okunabilirlik."
+  },
+  {
+    id: 22,
+    text: "Bir müşteri, internette bulduğu bir fotoğrafı ticari bir illüstrasyonun içine eklemenizi istiyor. Fotoğrafın kaynağı ve lisansı belli değil. En doğru davranış hangisidir?",
+    options: [
+      "Fotoğraf internette herkese açık olduğu için serbestçe kullanmak",
+      "Lisansı kontrol etmek; ticari kullanım izni yoksa lisanslı/izinli bir kaynak kullanmak veya özgün bir çizim üretmek",
+      "Fotoğrafı yatay çevirerek kullanmak",
+      "Fotoğrafın renklerini değiştirip kullanmak"
+    ],
+    correctLetter: "B",
+    measured: "Telif hakkı, lisanslama, mesleki etik."
+  },
+  {
+    id: 23,
+    text: "Bir markanın maskot karakteri farklı illüstratörlerin elinde her pozda farklı oranlarla ve renklerle çiziliyor. En doğru çözüm hangisidir?",
+    options: [
+      "Her pozu sıfırdan, referans kullanmadan çizmek",
+      "Karakteri yalnızca önden görünüşle çizmek",
+      "Karakterin ön, yan ve arka görünüşlerini, oranlarını ve renk paletini içeren bir model sayfası (turnaround) hazırlayıp silüetin tek başına tanınabilir olmasını sağlamak",
+      "Karakteri her projede yeniden tasarlamak"
+    ],
+    correctLetter: "C",
+    measured: "Karakter tasarımı, model sayfası, silüet okunabilirliği."
+  },
+  {
+    id: 24,
+    text: "Dijital bir illüstrasyon dosyasında yüzlerce adsız katman var ve düzeltmeler doğrudan piksellere uygulanmış. Müşteri küçük bir renk değişikliği istediğinde neredeyse her şeyi baştan yapmak gerekiyor. Gelecek işler için en doğru çalışma düzeni hangisidir?",
+    options: [
+      "Dosya küçülsün diye katmanları erkenden birleştirmek",
+      "Revizyon isteklerini kabul etmemek",
+      "Her revizyonda yeni bir dosyada baştan başlamak",
+      "Katmanları adlandırıp gruplamak; maske ve ayar katmanı gibi yıkıcı olmayan (non-destructive) düzenleme teknikleriyle çalışmak"
+    ],
+    correctLetter: "D",
+    measured: "Dosya düzeni, yıkıcı olmayan düzenleme, revizyon yönetimi."
+  },
+  {
+    id: 25,
+    text: "Bir broşürde arka plan rengi sayfa kenarına kadar uzanıyor. Baskı ve kesimden sonra bazı broşürlerin kenarında ince beyaz şeritler kalıyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Arka planı kesim çizgisinin dışına taşma payı (bleed, genellikle 3 mm) kadar uzatmak ve önemli içeriği kenardan güvenli mesafede tutmak",
+      "Matbaadan daha dikkatli kesim yapmasını istemek",
+      "Arka planı beyaz yapmak",
+      "Dosyayı tam kesim boyutunda gönderip kenarlara çerçeve eklemek"
+    ],
+    correctLetter: "A",
+    measured: "Taşma payı (bleed), güvenli alan, baskı öncesi hazırlık."
+  },
+  {
+    id: 26,
+    text: "Web'den indirilen düşük çözünürlüklü bir görsel A3 boyutundaki posterde pikselli ve bulanık basılıyor. Tasarımcı, görseli yazılımda büyüterek çözünürlüğünü 300 ppi yaptığını söylüyor. Doğru değerlendirme hangisidir?",
+    options: [
+      "Yazılımda 300 ppi'ye büyütmek sorunu tamamen çözer",
+      "Baskı boyutunda yaklaşık 300 ppi etkin çözünürlüğe sahip kaynak görsel gerekir; düşük çözünürlüklü görseli büyütmek gerçek ayrıntı eklemez",
+      "Görseli bulanıklaştırmak pikselleri gizlediği için en iyi çözümdür",
+      "Daha parlak kağıt seçmek çözünürlük sorununu giderir"
+    ],
+    correctLetter: "B",
+    measured: "Baskı çözünürlüğü, etkin ppi, interpolasyon."
+  },
+  {
+    id: 27,
+    text: "Küçük punto siyah metinler dört renk karışımıyla (C60 M40 Y40 K100 gibi zengin siyah) basılmış; metinlerin kenarlarında renkli gölgeler ve bulanıklık görülüyor. En doğru düzeltme hangisidir?",
+    options: [
+      "Metni daha koyu yapmak için CMYK değerlerini daha da artırmak",
+      "Metni RGB siyah olarak bırakmak",
+      "Küçük metinlerde yalnızca %100 K (tek renk siyah) kullanmak; zengin siyahı geniş alanlara ayırmak",
+      "Metni beyaz bir dış çizgiyle çevrelemek"
+    ],
+    correctLetter: "C",
+    measured: "Zengin siyah, baskı çakışması (registration), metin baskısı."
+  },
+  {
+    id: 28,
+    text: "Matbaa, gönderilen dosyada yazı tiplerinin değiştiğini ve bazı görsellerin eksik olduğunu bildiriyor. Gelecekte bu sorunu önlemek için en doğru teslim yöntemi hangisidir?",
+    options: [
+      "Tasarım programının kaynak dosyasını yazı tipleri ve görseller olmadan göndermek",
+      "Ekran görüntüsü alıp PDF'e çevirmek",
+      "Dosyayı yalnızca JPEG olarak göndermek",
+      "Ön kontrol (preflight) yapıp yazı tipleri gömülü ve görselleri dahil edilmiş bir baskı PDF'i (ör. PDF/X) teslim etmek"
+    ],
+    correctLetter: "D",
+    measured: "Baskıya hazır dosya, PDF/X, preflight."
+  },
+  {
+    id: 29,
+    text: "Bir ürün kutusunun tasarımı düz çizimde çok iyi görünüyor; ancak kutu katlandığında yazılar kıvrım çizgilerine denk geliyor ve bazı görseller ters duruyor. En doğru süreç hangisidir?",
+    options: [
+      "Matbaanın kesim–kırım şablonu (die-line) üzerinde tasarlayıp katlama yönlerini kontrol etmek ve basılı bir maketle (mock-up) doğrulamak",
+      "Yazıları küçültmek",
+      "Kutuyu düz bir kartvizit gibi tasarlamak",
+      "Kırım çizgilerini tasarımın içinde görünür bırakmak"
+    ],
+    correctLetter: "A",
+    measured: "Ambalaj tasarımı, die-line, maket doğrulama."
+  },
+  {
+    id: 30,
+    text: "120 sayfalık bir dergide sayfadan sayfaya kenar boşlukları, sütun genişlikleri ve başlık stilleri tutarsız. Her düzeltme tek tek sayfalarda elle yapılıyor. En doğru yaklaşım hangisidir?",
+    options: [
+      "Her sayfayı ayrı ayrı elle düzenlemeye devam etmek",
+      "Izgara (grid) sistemi, ana sayfalar (master/parent pages) ve paragraf/karakter stilleri kurarak düzeni tek yerden yönetmek",
+      "Tüm sayfalara aynı görseli koymak",
+      "Sayfa sayısını azaltmak"
+    ],
+    correctLetter: "B",
+    measured: "Editoryal tasarım, ızgara sistemi, stil yönetimi."
+  },
+];
+
+export const GR_DS_MATRIX = {
+  "Q1": { "GR-DS": 0.90, brand: 0.95, print: 0.41, uiux: 0.28, illustration: 0.37, motion: 0.12 },
+  "Q2": { "GR-DS": 0.90, brand: 0.95, print: 0.38, uiux: 0.24, motion: 0.25, illustration: 0.12 },
+  "Q3": { "GR-DS": 0.90, brand: 0.90, print: 0.64, illustration: 0.37, uiux: 0.10, motion: 0.12 },
+  "Q4": { "GR-DS": 0.90, brand: 0.90, print: 0.45, uiux: 0.41, motion: 0.25, illustration: 0.12 },
+  "Q5": { "GR-DS": 0.85, brand: 0.95, uiux: 0.21, print: 0.23, motion: 0.25, illustration: 0.25 },
+  "Q6": { "GR-DS": 0.85, brand: 0.90, illustration: 0.50, uiux: 0.28, print: 0.23, motion: 0.37 },
+  "Q7": { "GR-DS": 0.85, uiux: 0.95, brand: 0.22, print: 0.11, motion: 0.12, illustration: 0.12 },
+  "Q8": { "GR-DS": 0.80, uiux: 0.95, brand: 0.07, motion: 0.12, print: 0.04, illustration: 0.06 },
+  "Q9": { "GR-DS": 0.90, uiux: 0.95, brand: 0.29, print: 0.30, motion: 0.19, illustration: 0.19 },
+  "Q10": { "GR-DS": 0.75, uiux: 0.95, brand: 0.11, motion: 0.12, print: 0.04, illustration: 0.06 },
+  "Q11": { "GR-DS": 0.85, uiux: 0.90, brand: 0.43, motion: 0.25, print: 0.08, illustration: 0.06 },
+  "Q12": { "GR-DS": 0.80, uiux: 0.90, motion: 0.12, brand: 0.04, print: 0.00, illustration: 0.00 },
+  "Q13": { "GR-DS": 0.85, motion: 0.95, uiux: 0.35, illustration: 0.37, brand: 0.07, print: 0.00 },
+  "Q14": { "GR-DS": 0.80, motion: 0.90, uiux: 0.52, brand: 0.04, illustration: 0.06, print: 0.00 },
+  "Q15": { "GR-DS": 0.80, motion: 0.90, uiux: 0.52, brand: 0.04, illustration: 0.06, print: 0.00 },
+  "Q16": { "GR-DS": 0.85, motion: 0.90, brand: 0.33, print: 0.19, uiux: 0.14, illustration: 0.19 },
+  "Q17": { "GR-DS": 0.85, motion: 0.90, brand: 0.25, uiux: 0.21, print: 0.15, illustration: 0.12 },
+  "Q18": { "GR-DS": 0.80, motion: 0.90, uiux: 0.38, brand: 0.29, illustration: 0.25, print: 0.00 },
+  "Q19": { "GR-DS": 0.90, illustration: 0.90, print: 0.53, brand: 0.36, motion: 0.25, uiux: 0.10 },
+  "Q20": { "GR-DS": 0.90, illustration: 0.95, print: 0.30, uiux: 0.24, motion: 0.37, brand: 0.14 },
+  "Q21": { "GR-DS": 0.85, illustration: 0.95, motion: 0.44, uiux: 0.17, print: 0.15, brand: 0.07 },
+  "Q22": { "GR-DS": 0.85, illustration: 0.90, brand: 0.36, print: 0.30, motion: 0.44, uiux: 0.21 },
+  "Q23": { "GR-DS": 0.85, illustration: 0.95, motion: 0.75, brand: 0.29, uiux: 0.03, print: 0.04 },
+  "Q24": { "GR-DS": 0.85, illustration: 0.90, print: 0.30, brand: 0.22, motion: 0.37, uiux: 0.14 },
+  "Q25": { "GR-DS": 0.90, print: 0.95, brand: 0.22, illustration: 0.25, uiux: 0.00, motion: 0.00 },
+  "Q26": { "GR-DS": 0.90, print: 0.95, illustration: 0.68, brand: 0.18, uiux: 0.07, motion: 0.06 },
+  "Q27": { "GR-DS": 0.85, print: 0.95, brand: 0.14, illustration: 0.12, uiux: 0.00, motion: 0.00 },
+  "Q28": { "GR-DS": 0.85, print: 0.95, brand: 0.18, illustration: 0.19, uiux: 0.03, motion: 0.00 },
+  "Q29": { "GR-DS": 0.85, print: 0.95, brand: 0.36, illustration: 0.31, uiux: 0.00, motion: 0.00 },
+  "Q30": { "GR-DS": 0.90, print: 0.90, uiux: 0.28, brand: 0.25, illustration: 0.12, motion: 0.06 },
+};
+
 export function getDomainCareerSet(domainCode) {
   let questionsArr = [];
   let matrix = {};
@@ -2537,6 +3417,14 @@ export function getDomainCareerSet(domainCode) {
     questionsArr = CL_DN_QUESTIONS;
     matrix = CL_DN_MATRIX;
     title = "Bulut, Altyapı ve DevOps Kariyer Testi";
+  } else if (domainCode === "GM-DV") {
+    questionsArr = GM_DV_QUESTIONS;
+    matrix = GM_DV_MATRIX;
+    title = "Oyun Geliştirme Kariyer Testi";
+  } else if (domainCode === "GR-DS") {
+    questionsArr = GR_DS_QUESTIONS;
+    matrix = GR_DS_MATRIX;
+    title = "Grafik Tasarım Kariyer Testi";
   } else {
     return null;
   }
